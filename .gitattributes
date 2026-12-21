@@ -1,0 +1,12 @@
+# Keep private deployment screenshots and local experiments out of source archives.
+/resources export-ignore
+/docs/proposta-johnflix export-ignore
+/frontend/public/img/bg.jpg export-ignore
+*.sql export-ignore
+*.sqlite3 export-ignore
+*.pem export-ignore
+*.p12 export-ignore
+*.mobileprovision export-ignore
+.env export-ignore
+.env.*.local export-ignore
+astra.env export-ignore

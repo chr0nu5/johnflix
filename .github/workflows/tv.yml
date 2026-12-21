@@ -1,0 +1,57 @@
+name: TV builds
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Feature review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/tv_review.py
+
+  android:
+    name: Android TV
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.8.2'
+      - run: gradle -p android-tv testDebugUnitTest lintDebug assembleDebug assembleRelease
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: JohnFLIX-Android-TV-test
+          path: android-tv/build/outputs/apk/debug/JohnFLIX-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  tvos:
+    name: Apple TV
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: apple-tv/check.sh
+      - name: Build tvOS from the same revision
+        run: |
+          if ! xcrun --sdk appletvsimulator --show-sdk-path >/dev/null 2>&1; then
+            xcodebuild -downloadPlatform tvOS
+          fi
+          make tvos-build

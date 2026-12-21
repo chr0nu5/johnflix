@@ -1,0 +1,50 @@
+{
+  "agent": {
+    "open": "Falar com {{name}}",
+    "greeting": "E aí! O que vamos assistir?",
+    "greetingNamed": "E aí, {{name}}! O que vamos assistir?",
+    "hint": "Pede qualquer coisa — um clima, um ator, uma franquia, ou deixa que eu escolho.",
+    "placeholder": "Mensagem para {{name}}…",
+    "send": "Enviar",
+    "sending": "…",
+    "quick": {
+      "surprise": { "label": "Me surpreenda", "prompt": "Me surpreenda com algo para assistir hoje à noite" },
+      "missing": { "label": "O que estou perdendo?", "prompt": "Quais títulos bons eu estou perdendo na minha biblioteca?" },
+      "mood": { "label": "Escolher por clima", "prompt": "Quero algo leve e divertido" },
+      "continue": { "label": "Continuar assistindo", "prompt": "Onde eu parei nas minhas séries?" }
+    },
+    "tools": {
+      "working": "Trabalhando nisso…",
+      "searching": "Buscando no catálogo…",
+      "browsingGenres": "Olhando os gêneros…",
+      "browsingCast": "Olhando o elenco…",
+      "picking": "Escolhendo algo para você…",
+      "digging": "Garimpando joias escondidas…",
+      "stats": "Conferindo suas estatísticas…",
+      "exploring": "Procurando títulos inexplorados…",
+      "series": "Vendo seu progresso nas séries…",
+      "playlist": "Montando a playlist…",
+      "watchlist": "Atualizando sua lista…",
+      "mood": "Combinando com seu clima…",
+      "comparing": "Comparando títulos…",
+      "navigating": "Te levando lá…"
+    },
+    "nav": {
+      "player": "Te levando para o título…",
+      "playlist": "Abrindo sua playlist…",
+      "details": "Abrindo os detalhes…",
+      "generic": "Te levando para lá…"
+    },
+    "subtitles": {
+      "enabled": "Legendas por IA solicitadas ({{language}}). Elas vão aparecer no player em instantes.",
+      "restricted": "Só um administrador pode ativar legendas por IA."
+    },
+    "errors": {
+      "unconfigured": "O assistente ainda não está configurado neste servidor.",
+      "auth": "Sua sessão expirou. Entre novamente.",
+      "notfound": "Essa conversa não está mais disponível.",
+      "network": "Conexão perdida. Tente de novo.",
+      "server": "Algo deu errado. Tente de novo."
+    }
+  }
+}

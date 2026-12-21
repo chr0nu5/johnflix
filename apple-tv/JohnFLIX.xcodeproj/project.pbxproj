@@ -1,0 +1,68 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+  A00000000000000000000001 = {
+   isa = PBXProject;
+   attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; };
+   buildConfigurationList = A00000000000000000000008;
+   developmentRegion = "pt-BR";
+   knownRegions = ("pt-BR", en, Base);
+   mainGroup = A00000000000000000000002;
+   preferredProjectObjectVersion = 77;
+   productRefGroup = A00000000000000000000003;
+   projectDirPath = "";
+   projectRoot = "";
+   targets = (A00000000000000000000005,);
+  };
+  A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000004,A00000000000000000000003,A00000000000000000000017,); sourceTree = "<group>";};
+  A00000000000000000000003 = {isa = PBXGroup; children = (A00000000000000000000006,); name = Products; sourceTree = "<group>";};
+  A00000000000000000000004 = {isa = PBXFileSystemSynchronizedRootGroup; path = JohnFLIX; sourceTree = "<group>";};
+  A00000000000000000000005 = {
+   isa = PBXNativeTarget;
+   buildConfigurationList = A00000000000000000000009;
+   buildPhases = (A00000000000000000000010,A00000000000000000000011,A00000000000000000000012,);
+   buildRules = ();
+   dependencies = ();
+   fileSystemSynchronizedGroups = (A00000000000000000000004,);
+   name = JohnFLIX;
+   productName = JohnFLIX;
+   productReference = A00000000000000000000006;
+   productType = "com.apple.product-type.application";
+  };
+  A00000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>";};
+  A00000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = JohnFLIX.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  A00000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000013,A00000000000000000000014,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A00000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000015,A00000000000000000000016,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  A00000000000000000000010 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000011 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000012 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  A00000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = appletvos; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; ONLY_ACTIVE_ARCH = YES; ENABLE_TESTABILITY = YES; CLANG_ENABLE_MODULES = YES;}; name = Debug;};
+  A00000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = appletvos; SWIFT_COMPILATION_MODE = wholemodule; CLANG_ENABLE_MODULES = YES; VALIDATE_PRODUCT = YES;}; name = Release;};
+  A00000000000000000000015 = {isa = XCBuildConfiguration; baseConfigurationReference = A00000000000000000000017; buildSettings = {
+   CODE_SIGN_STYLE = Automatic;
+   ASSETCATALOG_COMPILER_APPICON_NAME = JohnFLIX;
+   INFOPLIST_FILE = Info.plist;
+   PRODUCT_BUNDLE_IDENTIFIER = br.dev.john.flix.tv;
+   PRODUCT_NAME = "$(TARGET_NAME)";
+   SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+   SWIFT_VERSION = 5.0;
+   TARGETED_DEVICE_FAMILY = 3;
+   TVOS_DEPLOYMENT_TARGET = 17.0;
+  }; name = Debug;};
+  A00000000000000000000016 = {isa = XCBuildConfiguration; baseConfigurationReference = A00000000000000000000017; buildSettings = {
+   CODE_SIGN_STYLE = Automatic;
+   ASSETCATALOG_COMPILER_APPICON_NAME = JohnFLIX;
+   INFOPLIST_FILE = Info.plist;
+   PRODUCT_BUNDLE_IDENTIFIER = br.dev.john.flix.tv;
+   PRODUCT_NAME = "$(TARGET_NAME)";
+   SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+   SWIFT_VERSION = 5.0;
+   TARGETED_DEVICE_FAMILY = 3;
+   TVOS_DEPLOYMENT_TARGET = 17.0;
+  }; name = Release;};
+ };
+ rootObject = A00000000000000000000001;
+}

@@ -1,0 +1,149 @@
+name: Web and API
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BACKEND_IMAGE: ${{ vars.DOCKER_IMAGE_REPOSITORY || format('{0}/base', github.repository_owner) }}:johnflix-backend
+  FRONTEND_IMAGE: ${{ vars.DOCKER_IMAGE_REPOSITORY || format('{0}/base', github.repository_owner) }}:johnflix-frontend
+  DOCKER_BUILDKIT: "1"
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+  changes:
+    needs: checks
+    name: 🔎 Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      publishing: ${{ steps.publish.outputs.enabled }}
+      backend: ${{ steps.scope.outputs.full || steps.filter.outputs.backend }}
+      frontend: ${{ steps.scope.outputs.full || steps.filter.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Build both images for a root commit or a manual release
+        id: scope
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git rev-parse --verify --quiet 'HEAD^' >/dev/null; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+          fi
+      - id: publish
+        env:
+          USERNAME: ${{ secrets.DOC_HUB_USR }}
+          PASSWORD: ${{ secrets.DOC_HUB_PWD }}
+        run: |
+          if [ -n "$USERNAME" ] && [ -n "$PASSWORD" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - id: filter
+        if: steps.scope.outputs.full != 'true'
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+              - '.github/workflows/release.yml'
+            frontend:
+              - 'frontend/**'
+              - '.github/workflows/release.yml'
+
+  backend:
+    name: 🐍 Backend (build + push)
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.publishing == 'true' && needs.changes.outputs.backend == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 🔧 Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 🔐 Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOC_HUB_USR }}
+          password: ${{ secrets.DOC_HUB_PWD }}
+
+      - name: 🏗️ Build and push backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ env.BACKEND_IMAGE }}
+          build-args: |
+            SKIP_TESTS=false
+          cache-from: type=registry,ref=${{ env.BACKEND_IMAGE }}
+          cache-to: type=inline
+
+  frontend:
+    name: 🎨 Frontend (build + push)
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.publishing == 'true' && needs.changes.outputs.frontend == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 🔧 Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 🔐 Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOC_HUB_USR }}
+          password: ${{ secrets.DOC_HUB_PWD }}
+
+      - name: 🏗️ Build and push frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile.prod
+          push: true
+          tags: ${{ env.FRONTEND_IMAGE }}
+          build-args: |
+            VITE_API_URL=${{ secrets.API_URL }}
+          cache-from: type=registry,ref=${{ env.FRONTEND_IMAGE }}
+          cache-to: type=inline
+
+  deploy:
+    name: 🚀 Portainer (automatic when configured)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    if: |
+      !cancelled() &&
+      (needs.backend.result == 'success' || needs.frontend.result == 'success') &&
+      needs.backend.result != 'failure' &&
+      needs.frontend.result != 'failure'
+    steps:
+      - name: Check deployment configuration
+        id: portainer
+        env:
+          PORTAINER_WEBHOOK: ${{ secrets.PORTAINER_WEBHOOK }}
+        run: |
+          if [ -n "$PORTAINER_WEBHOOK" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Images published. Portainer deployment requires a manual trigger because PORTAINER_WEBHOOK is unset."
+            echo "Portainer deployment skipped. Trigger the stack manually or configure PORTAINER_WEBHOOK." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 🚀 Trigger Portainer stack webhook
+        if: steps.portainer.outputs.configured == 'true'
+        env:
+          PORTAINER_WEBHOOK: ${{ secrets.PORTAINER_WEBHOOK }}
+        run: |
+          curl -fsS -X POST "$PORTAINER_WEBHOOK"

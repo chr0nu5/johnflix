@@ -1,0 +1,517 @@
+/* Finder */
+.finder {
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  background: #0e0e0eec;
+  backdrop-filter: blur(32px);
+}
+.finder:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 85% 105%, #f6552522, transparent 45%);
+  pointer-events: none;
+}
+.finder-page {
+  width: min(900px, 84vw);
+  margin: 9vh auto 5vh;
+  outline: 0;
+}
+.finder-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.finder-top button,
+.finder-links button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.finder-top kbd {
+  font: 12px var(--print);
+  letter-spacing: 0.12em;
+}
+.finder-top button:hover {
+  color: var(--paper);
+}
+.finder-field {
+  padding: 24px 0;
+  gap: 20px;
+}
+.finder-field svg,
+.search-field svg {
+  width: 28px;
+  height: 28px;
+  color: var(--fire);
+}
+.finder-field input {
+  min-width: 0;
+  color: var(--paper);
+  font: 450 clamp(29px, 4.4vw, 76px) / 1.2 var(--jf-serif);
+  letter-spacing: -0.055em;
+}
+.finder-field input::placeholder {
+  font-size: 0.76em;
+  letter-spacing: -0.042em;
+}
+.finder-field input:focus-visible {
+  outline: none;
+}
+.finder-results {
+  max-height: 54dvh;
+}
+.finder-results > p {
+  text-align: left;
+  padding-inline: 0;
+}
+.finder-results li button {
+  border-radius: 6px;
+  gap: 16px;
+  font-size: 17px;
+  padding: 10px 14px;
+}
+.finder-results li img {
+  width: 43px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.finder-results .mb-1 > p {
+  font: 11px var(--print);
+  letter-spacing: 0.14em;
+  color: var(--color-primary-hi);
+  margin: 14px 0 6px;
+}
+.finder-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 5vw;
+}
+.finder-links button {
+  padding: 17px 0;
+  justify-content: space-between;
+  text-align: left;
+  font-size: clamp(19px, 2vw, 42px);
+  letter-spacing: -0.04em;
+  border-bottom: var(--rule);
+  transition: 0.3s;
+}
+.finder-links button svg {
+  color: var(--color-primary-hi);
+}
+.finder-links button:hover {
+  padding-left: 10px;
+  color: var(--color-primary-hi);
+}
+.search-page .index-heading {
+  border: 0;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.search-page .jf-link {
+  color: var(--color-primary-hi);
+}
+.search-page .search-field {
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+.search-field input {
+  background: transparent;
+  border: 0;
+  border-bottom: var(--rule);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 10px 14px 18px 48px;
+  font-size: clamp(21px, 2.6vw, 48px);
+  letter-spacing: -0.04em;
+}
+.search-field svg {
+  left: 0;
+  top: 44%;
+}
+.search-field input:focus {
+  border-color: var(--fire);
+}
+.jf-controls :is(a, button, select) {
+  background: #191917;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+.jf-controls :is(a, button, select):hover {
+  border-color: var(--color-primary-hi);
+}
+.jf-controls [aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.search-page > .jf-controls {
+  margin-bottom: 20px;
+}
+.search-page > .jf-controls button {
+  border-radius: 3px;
+}
+.search-page ul.no-scrollbar button {
+  display: block;
+}
+@media (max-width: 660px) {
+  .finder-page {
+    width: calc(100% - 40px);
+    margin-top: 5dvh;
+  }
+  .finder-field {
+    gap: 10px;
+    padding: 18px 0;
+  }
+  .finder-field input::placeholder {
+    font-size: 18px;
+  }
+  .finder-field svg {
+    width: 21px;
+  }
+  .finder-results {
+    max-height: calc(100dvh - 228px);
+  }
+  .finder-links {
+    grid-template-columns: 1fr;
+  }
+  .finder-results li button {
+    font-size: 15px;
+    gap: 10px;
+    padding: 7px;
+  }
+  .finder-results li img {
+    width: 32px;
+    height: 41px;
+  }
+  .finder-results li button span:last-child:not(:only-of-type) {
+    max-width: 30%;
+    flex-shrink: 0;
+  }
+  .jf-controls {
+    gap: 7px;
+  }
+  .jf-controls :is(a, button, select) {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+/* Discovery */
+.explore-table {
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.deck-stack .tile {
+  border-radius: 12px;
+  box-shadow: 0 22px 40px #0005;
+}
+.deck-stack h3 {
+  font-size: clamp(26px, 2.55vw, 50px);
+  letter-spacing: -0.048em;
+  line-height: 1.1;
+}
+.deck-tools {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.deck-tools > div button {
+  background: transparent;
+  backdrop-filter: none;
+}
+.deck-tools > button {
+  background: transparent;
+  box-shadow: none;
+}
+@media (min-width: 1024px) {
+  .explore-table {
+    min-height: calc(100svh - 84px);
+    display: grid;
+    align-content: center;
+    grid-template-columns: 46% 54%;
+    grid-template-rows: auto auto;
+    max-width: 1640px;
+    margin: auto;
+    padding-inline: 7vw;
+  }
+  .explore-table:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 26%;
+    background: repeating-radial-gradient(
+      ellipse closest-side at 55% 55%,
+      transparent 0 14px,
+      #ff81431f 15px 16px,
+      transparent 17px
+    );
+    mask-image: radial-gradient(ellipse at 55% 55%, black, transparent 74%);
+  }
+  .explore-table .index-heading {
+    align-self: end;
+    max-width: 90%;
+    border: 0;
+    margin: 0;
+  }
+  .explore-table .index-heading h1 {
+    font-size: clamp(64px, 7.55vw, 130px);
+  }
+  .explore-table .index-heading p {
+    max-width: 34ch;
+    font-size: 17px;
+  }
+  .deck-layout {
+    display: contents;
+  }
+  .deck-stack {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: center;
+    align-self: center;
+    width: min(31vw, 44svh, 460px);
+    height: auto;
+    aspect-ratio: 2/3;
+  }
+  .deck-tools {
+    margin: 0;
+    align-self: start;
+  }
+  .deck-tools p {
+    max-width: 320px;
+  }
+}
+@media (max-width: 1023px) {
+  .explore-table .index-heading {
+    text-align: center;
+    border: 0;
+    padding: 0;
+    margin-bottom: 28px;
+  }
+  .explore-table .index-heading p {
+    margin-inline: auto;
+    font-size: 14px;
+  }
+  .deck-stack {
+    max-width: min(78vw, 35dvh);
+    height: auto;
+    aspect-ratio: 2/3;
+  }
+  .deck-tools > div > * {
+    width: 54px;
+    height: 54px;
+  }
+  .deck-tools > div > a {
+    width: 64px;
+    height: 64px;
+  }
+}
+.jf-exhibition {
+  border-bottom: var(--rule);
+  margin-bottom: 56px;
+  background: linear-gradient(0deg, #1c1714, transparent 70%);
+}
+.jf-exhibition .jf-display {
+  font-size: clamp(50px, 6vw, 136px);
+  margin-block: 28px 40px;
+}
+.jf-exhibition .jf-numbered {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+.jf-exhibition .jf-still {
+  height: clamp(236px, 24vw, 490px);
+  aspect-ratio: auto;
+  width: 100%;
+}
+.jf-exhibition .jf-numbered i {
+  font-size: clamp(98px, 9vw, 220px);
+}
+.jf-trio h3 {
+  letter-spacing: -0.035em;
+  font-size: clamp(17px, 1.46vw, 32px);
+  font-weight: 650;
+}
+.jf-trio article {
+  min-width: 0;
+}
+.jf-trio .jf-tools {
+  top: 12px;
+  right: 12px;
+}
+@media (max-width: 860px) {
+  .jf-exhibition .jf-numbered {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 14px;
+  }
+  .jf-exhibition article {
+    flex: 0 0 min(77vw, 420px);
+    scroll-snap-align: start;
+  }
+  .jf-exhibition .jf-still {
+    height: clamp(225px, 55vw, 325px);
+  }
+  .jf-exhibition .jf-display {
+    font-size: clamp(39px, 8vw, 70px);
+  }
+}
+
+/* Astra */
+.jf-page.jf-pulso {
+  padding-top: 0;
+}
+.listening {
+  position: relative;
+  isolation: isolate;
+  background: #161514;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: clamp(22px, 3.1vw, 70px);
+  margin-bottom: 22px;
+}
+.listening > .iris {
+  position: absolute;
+  z-index: -2;
+  width: 44%;
+  top: 50%;
+  right: 0;
+  translate: -8% -50%;
+  opacity: 0.11;
+}
+.listening .jf-wave {
+  top: 26%;
+  right: -8%;
+  width: 67%;
+  transform: rotate(-14deg);
+}
+.listening .jf-kicker:before {
+  display: none;
+}
+.listening .jf-display {
+  font-size: clamp(56px, 5.65vw, 130px);
+  margin: 18px 0 28px;
+}
+.listening .jf-prompt {
+  margin: 0;
+  width: min(100%, 630px);
+  background: #292827e6;
+  backdrop-filter: blur(18px);
+  border-radius: 6px;
+  padding: 9px 10px 9px 18px;
+}
+.listening .jf-prompt button {
+  border-radius: 4px;
+}
+.listening .jf-prompt input {
+  font-size: 16px;
+}
+.jf-astra {
+  background: transparent;
+}
+.loading-frame .iris {
+  width: 64px;
+  animation-duration: 4s;
+}
+.astra-orb {
+  background: #1c1917ed !important;
+  border: var(--rule);
+  box-shadow: none !important;
+  width: 46px;
+  height: 46px;
+}
+.dialogue {
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 14px;
+}
+.dialogue > button {
+  backdrop-filter: blur(7px);
+  background: #09080799;
+}
+.dialogue .conversation {
+  height: 100%;
+  max-width: 500px;
+  box-shadow: 0 22px 100px #0006;
+  border-radius: 14px;
+  background: #191816;
+  animation: conversation-in 0.38s var(--ease-film);
+}
+@keyframes conversation-in {
+  from {
+    translate: 32px 0;
+  }
+}
+.conversation header {
+  padding: 22px;
+}
+.conversation header .iris {
+  width: 32px;
+}
+.conversation header small {
+  font: 11px var(--print);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary-hi);
+}
+.conversation .greeting {
+  font: italic 450 44px/1.15 var(--jf-serif);
+  letter-spacing: -0.05em;
+  text-align: left;
+  padding-block: 18px;
+}
+.greeting + p {
+  text-align: left;
+}
+.conversation .grid {
+  grid-template-columns: 1fr;
+}
+.conversation .grid button {
+  border: 0;
+  border-bottom: var(--rule);
+  border-radius: 0;
+  background: none;
+  padding-inline: 0;
+  font-size: 15px;
+  backdrop-filter: none;
+}
+.conversation form textarea {
+  background: #ffffff08;
+  border-radius: 6px;
+  line-height: 1.55;
+}
+@media (max-width: 740px) {
+  .listening {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    border-radius: 0;
+  }
+  .listening .jf-display {
+    font-size: clamp(39px, 11.5vw, 70px);
+  }
+  .listening .jf-wave {
+    opacity: 0.32;
+    top: 30%;
+    width: 100%;
+  }
+  .listening .jf-prompt input {
+    font-size: 14px;
+  }
+  .listening > .iris {
+    width: 56%;
+    right: -13%;
+  }
+  .dialogue {
+    padding: 0;
+  }
+  .dialogue .conversation {
+    border: none;
+    border-radius: 0;
+  }
+}

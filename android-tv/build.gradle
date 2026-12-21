@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application' version '9.4.1'
+}
+
+def tv = new Properties()
+file('../apple-tv/Version.xcconfig').withInputStream { tv.load(it) }
+
+android {
+    namespace = 'org.johnflix.tv'
+    compileSdk { version = release(37) }
+    defaultConfig {
+        applicationId = 'org.johnflix.tv'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = tv.CURRENT_PROJECT_VERSION.toInteger()
+        versionName = tv.MARKETING_VERSION
+    }
+    buildTypes {
+        debug { applicationIdSuffix = '.debug' }
+        release {
+            if (System.getenv('JF_TV_STORE')) {
+                signingConfig = signingConfigs.create('distribution') {
+                    storeFile = file(System.getenv('JF_TV_STORE'))
+                    storePassword = System.getenv('JF_TV_PASSWORD')
+                    keyAlias = 'johnflix'
+                    keyPassword = System.getenv('JF_TV_PASSWORD')
+                }
+            }
+        }
+    }
+    sourceSets.main.assets.srcDir '../apple-tv/JohnFLIX/Artwork'
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig = true }
+}
+
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.11.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.11.1'
+    implementation 'androidx.media3:media3-ui:1.11.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

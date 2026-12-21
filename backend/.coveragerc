@@ -1,0 +1,23 @@
+[run]
+source = .
+omit =
+    */migrations/*
+    */tests*.py
+    */test_*.py
+    */__pycache__/*
+    */venv/*
+    */.venv/*
+    */staticfiles/*
+    */tmp/*
+    */uploads/*
+    manage.py
+    */wsgi.py
+    */asgi.py
+
+[report]
+precision = 2
+show_missing = True
+skip_covered = False
+
+[html]
+directory = htmlcov

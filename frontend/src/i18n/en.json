@@ -1,0 +1,211 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "empty": "Nothing here yet",
+    "loadMore": "Load more",
+    "seeAll": "See all",
+    "play": "Play",
+    "back": "Back",
+    "cancel": "Cancel",
+    "search": "Search",
+    "restricted": "Restricted",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "close": "Close",
+    "seeAllTotal": "See all · {{count}}"
+  },
+  "nav": {
+    "home": "Home",
+    "movies": "Movies",
+    "explore": "Explore",
+    "collections": "Collections",
+    "search": "Search",
+    "watchlist": "Watchlist",
+    "profile": "Profile",
+    "photos": "Photos",
+    "myPlaylists": "My playlists",
+    "genres": "Genres",
+    "tags": "Tags",
+    "libraries": "Libraries",
+    "allContents": "All libraries",
+    "logout": "Log out",
+    "menu": "Menu"
+  },
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Sign in to keep watching",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Sign in",
+    "signingIn": "Signing in…",
+    "errorRequired": "Enter your email and password",
+    "errorInvalid": "Invalid email or password"
+  },
+  "home": {
+    "recentlyAdded": "Recently added",
+    "continueWatching": "Continue watching",
+    "recommended": "Recommended for you",
+    "collection": "Collection: {{name}}",
+    "moreInfo": "More info",
+    "surpriseMe": "Surprise me",
+    "surprising": "Picking…",
+    "coverageTitle": "Your exploration",
+    "coverageHint": "Open the explore deck",
+    "coverageLabel": "{{pct}}% of the library explored",
+    "coverageSubtitle": "{{seen}} of {{total}} titles explored — tap to discover more",
+    "moods": {
+      "laugh": "Make me laugh",
+      "thrill": "Thrill me",
+      "action": "Action fix",
+      "love": "Something romantic",
+      "wonder": "Blow my mind",
+      "feels": "All the feels",
+      "magic": "Pure magic"
+    },
+    "jumpBackIn": "Jump back in",
+    "minutesLeft_one": "{{count}} min left",
+    "minutesLeft_other": "{{count}} min left",
+    "collectionKicker": "Collection",
+    "collectionCount_one": "{{count}} title",
+    "collectionCount_other": "{{count}} titles",
+    "collectionSince": "since {{year}}",
+    "collectionOpen": "Open the collection",
+    "previewMute": "Mute preview",
+    "previewUnmute": "Preview with sound"
+  },
+  "player": {
+    "notFound": "Content not found",
+    "backHome": "Back to home",
+    "loading": "Preparing playback…"
+  },
+  "profile": {
+    "title": "Profile",
+    "account": "Account",
+    "username": "Username",
+    "email": "Email",
+    "name": "Name",
+    "admin": "Administrator",
+    "language": "Language",
+    "restrictedActive": "Restricted mode is active",
+    "recentlyWatched": "Recently watched",
+    "recentlyWatchedHint": "Pick up where you left off",
+    "started": "started",
+    "completed": "completed",
+    "series": "series",
+    "movie": "Movie",
+    "episode": "Episode",
+    "noActivity": "Your viewing history will appear here once you start watching."
+  },
+  "explore": {
+    "title": "Explore",
+    "subtitle": "Swipe right to like a title or left for another pick.",
+    "like": "Like",
+    "skip": "Skip",
+    "emptyDeck": "Deck is empty — come back later",
+    "reload": "Deal more cards",
+    "keyboardHint": "Tip: ← skips, → likes, Enter plays the top card."
+  },
+  "collections": {
+    "title": "Collections",
+    "empty": "No collections yet"
+  },
+  "watchlist": {
+    "title": "My watchlist",
+    "empty": "Your watchlist is empty"
+  },
+  "moviesPage": {
+    "title": "Movies"
+  },
+  "contentsPage": {
+    "title": "Libraries",
+    "viewAll": "View everything"
+  },
+  "mediaPage": {
+    "season": "Season {{number}}",
+    "episodes": "Episodes",
+    "continueWatching": "Continue · S{{season}} E{{episode}}"
+  },
+  "genresPage": {
+    "title": "Genres"
+  },
+  "tagsPage": {
+    "title": "Tags"
+  },
+  "searchPage": {
+    "title": "Search",
+    "placeholder": "Search titles, genres, tags…",
+    "typeToSearch": "Type to search the catalog",
+    "noResults": "No results for \"{{query}}\"",
+    "castPlaceholder": "Filter by cast or crew…",
+    "selectedTag": "Selected"
+  },
+  "photosPage": {
+    "title": "Photo galleries",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos"
+  },
+  "playlistsPage": {
+    "title": "My playlists",
+    "empty": "You have no playlists yet",
+    "titles_one": "{{count}} title",
+    "titles_other": "{{count}} titles"
+  },
+  "browsePage": {
+    "title": "Browse"
+  },
+  "notFoundPage": {
+    "title": "Lost in space",
+    "message": "This page doesn't exist.",
+    "backHome": "Back to home"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "sort": {
+    "label": "Sort",
+    "newest": "Recently added",
+    "oldest": "Oldest added",
+    "recentlyAdded": "Recently added",
+    "titleAz": "Title A–Z",
+    "titleZa": "Title Z–A",
+    "releaseNew": "Release date (newest)",
+    "releaseOld": "Release date (oldest)",
+    "mostViewed": "Most viewed",
+    "durationLong": "Longest",
+    "durationShort": "Shortest",
+    "mostPhotos": "Most photos",
+    "curated": "Curated for you",
+    "topRated": "Top rated",
+    "bestMatch": "Best match"
+  },
+  "watchlistBtn": {
+    "add": "Add to watchlist",
+    "remove": "Remove from watchlist"
+  },
+  "playlists": {
+    "new": "New playlist",
+    "create": "Create",
+    "createTitle": "Create playlist",
+    "rename": "Rename",
+    "renameTitle": "Rename playlist",
+    "delete": "Delete playlist",
+    "confirmDelete": "Confirm?",
+    "removeMovie": "Remove from this playlist",
+    "removeItem": "Remove from this playlist",
+    "addTo": "Add to playlist",
+    "namePlaceholder": "Playlist name…",
+    "emptyHint": "No playlists yet — create your first below."
+  },
+  "lightbox": {
+    "label": "Photo viewer",
+    "counter": "{{current}} / {{total}}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "Go to photo {{number}}",
+    "openPhoto": "Open photo {{number}}"
+  }
+}

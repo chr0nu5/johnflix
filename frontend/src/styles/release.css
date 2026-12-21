@@ -1,0 +1,652 @@
+.lf-page {
+  max-width: 2100px;
+  margin: auto;
+  --rust: var(--color-primary, #ff693d);
+  --rule: 1px solid #fff2;
+  --dim: #b6b0a7;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.lf-page h1,
+.lf-page h2,
+.lf-page h3,
+.lf-strip strong {
+  font: 500 clamp(40px, 5.5vw, 96px) / 1.09 var(--jf-serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  margin: 0.28em 0;
+}
+.lf-page h2 {
+  font-size: clamp(32px, 3.3vw, 61px);
+}
+.lf-page h3 {
+  font-size: clamp(22px, 2vw, 38px);
+  letter-spacing: -0.025em;
+}
+.lf-page p,
+.lf-muted {
+  color: var(--dim);
+  max-width: 54ch;
+  margin-block: 1em;
+}
+.lf-page small {
+  color: var(--dim);
+  letter-spacing: 0.04em;
+  font-size: 12px;
+}
+.lf-between,
+.lf-tools,
+.lf-actions,
+.lf-action,
+.lf-page summary,
+.lf-top .jf-kicker,
+.lf-search,
+.lf-strip,
+.lf-strip span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lf-between,
+.lf-strip {
+  justify-content: space-between;
+}
+.lf-actions,
+.lf-tools {
+  margin: 18px 0;
+  gap: 10px;
+}
+.lf-action,
+.lf-tools button,
+.lf-page :is(input:not([type="checkbox"]), textarea, select),
+.lf-search,
+.lf-journal textarea {
+  padding: 10px 15px;
+  border: var(--rule);
+  font-size: 13px;
+  line-height: 1.5;
+  background: #fff1;
+  border-radius: 10px;
+  max-width: 100%;
+  color: inherit;
+  transition:
+    background 0.23s,
+    color 0.23s,
+    border 0.23s;
+}
+.lf-page .lf-search input {
+  background: none;
+  border: 0;
+  padding: 0;
+  flex: 1;
+  width: 100px;
+  outline: 0;
+}
+.lf-search {
+  flex: 1;
+  min-width: min(215px, 100%);
+  background: transparent;
+}
+.lf-search:focus-within {
+  border-color: var(--rust);
+}
+.lf-page select option {
+  background: #221f1d;
+  color: #fff;
+}
+.lf-action,
+.lf-tools button,
+.lf-page summary {
+  width: fit-content;
+  cursor: pointer;
+  border-radius: 99px;
+  background: transparent;
+  gap: 7px;
+  font-weight: 600;
+}
+.lf-action {
+  display: inline-flex;
+}
+.lf-page :is(button, a):disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lf-tools {
+  gap: 7px;
+}
+.lf-tools button {
+  padding: 8px 15px;
+}
+.lf-tools b {
+  font: inherit;
+  opacity: 0.7;
+}
+.lf-tools button:hover,
+.lf-action:hover,
+.st-grid nav a:hover,
+.st-line:hover,
+.lf-work:hover,
+.lf-quote:hover,
+.st-lookup button:hover {
+  background: #ff905710;
+}
+.lf-page :is(.lf-tools button, .lf-action)[aria-pressed="true"],
+.st-grid nav [aria-current] {
+  background: #ff77441a;
+  color: #ff9067;
+  border-color: #ff774477;
+}
+.lf-page input[type="checkbox"],
+.lf-page progress {
+  accent-color: var(--rust);
+}
+.lf-page input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.lf-page :is(input, textarea, select) {
+  color-scheme: dark;
+}
+.lf-notice,
+.st-batch {
+  display: block;
+  padding: 15px 20px;
+  margin: 16px 0;
+  border: 1px solid #fa73;
+  border-radius: 12px;
+  color: #ffb797;
+  background: #342015;
+  z-index: 6;
+}
+.st-grid,
+.st-editor,
+.st-fields,
+.st-monitor,
+.lf-split,
+.lf-pair,
+.lf-tickets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+.st-grid {
+  margin-top: 26px;
+  grid-template-columns: clamp(196px, 18vw, 345px) minmax(0, 1fr);
+  gap: clamp(25px, 4vw, 88px);
+  border-top: var(--rule);
+  padding-top: 30px;
+}
+.st-grid nav,
+.st-editor aside {
+  position: sticky;
+  top: 105px;
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+}
+.st-grid nav a,
+.st-line,
+.st-line a,
+.st-lookup button,
+.lf-work,
+.lf-worklink {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  transition: background 0.24s;
+}
+.st-grid nav a {
+  border-radius: 10px;
+  margin: 3px 0;
+  padding: 13px;
+}
+.st-grid nav small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.st-grid nav a:last-child {
+  border-top: var(--rule);
+  margin-top: 18px;
+}
+.st-heading {
+  margin-bottom: 26px;
+}
+.st-heading h1 {
+  flex: 1;
+  min-width: min(250px, 100%);
+  font-size: clamp(36px, 4.2vw, 80px);
+  margin-top: 0;
+}
+.st-heading sup {
+  color: var(--rust);
+  font: 500 14px var(--font-sans, sans-serif);
+  letter-spacing: 0;
+  padding-left: 0.75em;
+  vertical-align: super;
+}
+.st-line {
+  border-top: var(--rule);
+  padding: 0 10px;
+}
+.st-line a {
+  padding: 13px 0;
+  flex: 1;
+}
+.st-line span {
+  flex: 1;
+}
+.st-line a > svg,
+.st-grid nav a > svg {
+  opacity: 0.65;
+  flex: none;
+}
+.st-line strong {
+  font-size: clamp(15px, 1.08vw, 20px);
+  font-weight: 550;
+}
+.st-line span small,
+.st-event small {
+  display: block;
+}
+.st-thumb,
+.st-cover {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #fff1;
+  aspect-ratio: 2/3;
+}
+.st-thumb {
+  width: 44px;
+  flex: none;
+}
+.st-thumb img,
+.st-cover img,
+.st-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.4s;
+}
+.st-line:hover img {
+  scale: 1.1;
+}
+.st-foot {
+  justify-content: center;
+}
+.st-editor {
+  grid-template-columns: 26% minmax(0, 1fr);
+  gap: 5%;
+}
+.st-cover {
+  width: min(100%, 330px);
+}
+.st-editor aside .lf-action,
+.st-meta {
+  margin: 12px 0 0;
+}
+.st-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin-top: 18px;
+}
+.st-fields .wide {
+  grid-column: 1/-1;
+}
+.st-fields label,
+.lf-fields label,
+.st-fields .wide > span {
+  display: block;
+  font-size: 13px;
+  color: #ccc5bc;
+}
+.st-fields label input:not([type="checkbox"]),
+.st-fields textarea,
+.st-lookup input,
+.lf-fields :is(input:not([type="checkbox"]), select) {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  color: #fff;
+  background: #ffffff09;
+}
+.st-lookup > div,
+.st-block {
+  border: var(--rule);
+  background: #ffffff06;
+  border-radius: 18px;
+  padding: clamp(18px, 2vw, 42px);
+}
+.st-lookup button {
+  width: 100%;
+  padding: 7px;
+  justify-content: space-between;
+  text-align: left;
+}
+.st-event {
+  border-top: var(--rule);
+  padding: 15px 0;
+}
+.st-event p {
+  margin: 3px 0;
+}
+.st-monitor progress {
+  width: 100%;
+}
+.st-monitor > .st-block:first-child {
+  grid-row: span 3;
+}
+.st-block h3:first-child {
+  margin-top: 0;
+}
+.lf-fields {
+  margin-top: 22px;
+  display: grid;
+  gap: 16px;
+}
+.lf-strip {
+  margin: 0 var(--gutter) clamp(42px, 5vw, 100px);
+  padding: 22px 3%;
+  border-block: 1px solid #ffaa783d;
+  background:
+    repeating-radial-gradient(
+      ellipse 190px 180px at 75% 170%,
+      transparent 0 13px,
+      #ee82471b 14px 15px
+    ),
+    linear-gradient(115deg, #261919, #301912 40%, #150f0c);
+  transition: background-position 1s;
+}
+.lf-strip:hover {
+  background-position:
+    70px 0,
+    0 0;
+}
+.lf-strip strong {
+  font-size: clamp(27px, 3.15vw, 66px);
+  font-style: italic;
+}
+.lf-strip span {
+  font-size: 13px;
+}
+.lf-top {
+  margin-bottom: 22px;
+}
+.lf-bill,
+.lf-air {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #2d1912;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  padding: clamp(26px, 4vw, 75px);
+  min-height: clamp(385px, 37vw, 760px);
+}
+.lf-bill canvas,
+.lf-air img,
+.lf-bill:after,
+.lf-air:after {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-position: 62%;
+  transition: filter 1.1s;
+}
+.lf-bill:after,
+.lf-air:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #120b0bc7, transparent 60%),
+    linear-gradient(90deg, #100907c4, transparent 75%);
+}
+.lf-bill[data-print="1"] canvas {
+  filter: hue-rotate(155deg) saturate(0.6);
+}
+.lf-bill[data-print="2"] canvas {
+  filter: hue-rotate(-90deg) saturate(0.68);
+}
+.lf-copy {
+  max-width: 64%;
+  animation: lf-rise 0.7s ease-out;
+}
+.lf-copy h1 {
+  font-size: clamp(58px, 7.2vw, 155px);
+  font-style: italic;
+  line-height: 1.02;
+  max-width: 13ch;
+  color: #fff5da;
+  margin: 0.2em 0;
+}
+.lf-copy p {
+  font-size: clamp(15px, 1.24vw, 25px);
+  color: #fff2df;
+  margin-bottom: 0;
+}
+.lf-copy .jf-kicker {
+  color: #ffddb4;
+}
+.lf-series {
+  display: flex;
+  gap: 12px;
+  position: absolute;
+  right: 4%;
+  bottom: 10%;
+}
+.lf-series button {
+  border: 1px solid #fff5;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #20140942;
+}
+.lf-series button[aria-pressed="true"],
+.lf-series button:hover {
+  background: #ff7143;
+  color: #21130b;
+  border-color: transparent;
+}
+@keyframes lf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.lf-split {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(34px, 6vw, 150px);
+  margin: 45px 0;
+}
+.lf-paper {
+  --rule: 1px solid #1b120d35;
+  --dim: #64554b;
+  background: linear-gradient(112deg, #ffeed1, #ecd8b7);
+  color: #231912;
+  border-radius: 14px;
+  padding: clamp(22px, 2.8vw, 55px);
+  box-shadow: 0 24px 60px #0003;
+  animation: lf-rise 0.45s ease-out;
+}
+.lf-paper > .lf-between:first-child {
+  padding-bottom: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.lf-paper .jf-play {
+  background: #221711;
+  color: #fff3e1;
+}
+.lf-paper details {
+  padding-top: 16px;
+  border-top: var(--rule);
+}
+.lf-paper .lf-actions input {
+  color-scheme: light;
+  border-color: #0004;
+}
+.lf-tear {
+  margin: 24px -10px;
+  border-top: 2px dashed #43291455;
+}
+.lf-work,
+.lf-quote {
+  padding: 18px 0;
+  border-top: var(--rule);
+  justify-content: space-between;
+}
+.lf-worklink {
+  flex: 1;
+}
+.lf-work img {
+  width: clamp(48px, 5.5vw, 116px);
+  aspect-ratio: 2/3;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.lf-quote {
+  display: block;
+}
+.lf-air > .lf-action {
+  margin-top: 12px;
+}
+.lf-journal {
+  margin-top: 15px;
+  font-size: 13px;
+}
+.lf-journal textarea {
+  width: 100%;
+  margin-top: 15px;
+  border: 1px solid #fff3;
+}
+.lf-journal small {
+  display: block;
+  margin-top: 10px;
+}
+@media (max-width: 960px) {
+  .st-grid,
+  .lf-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-grid nav {
+    display: flex;
+    overflow: auto;
+    position: static;
+    white-space: nowrap;
+  }
+  .st-grid nav a,
+  .st-grid nav a:last-child {
+    margin: 0;
+    border: 0;
+    gap: 7px;
+  }
+  .lf-copy {
+    max-width: 86%;
+  }
+  .lf-series {
+    position: static;
+    margin-top: 26px;
+  }
+  .lf-series button {
+    width: 39px;
+  }
+  .lf-top nav {
+    margin: 0;
+  }
+  .lf-bill canvas {
+    object-position: 72%;
+  }
+}
+@media (max-width: 640px) {
+  .st-editor,
+  .st-monitor,
+  .lf-tickets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-editor {
+    gap: 25px;
+  }
+  .st-editor aside {
+    position: static;
+    max-height: none;
+  }
+  .st-cover {
+    width: 130px;
+  }
+  .st-format {
+    display: none;
+  }
+  .st-line,
+  .st-line a,
+  .lf-work,
+  .lf-worklink {
+    gap: 9px;
+  }
+  .st-line {
+    padding: 0;
+  }
+  .lf-work {
+    flex-wrap: wrap;
+  }
+  .lf-worklink {
+    min-width: 180px;
+  }
+  .lf-copy {
+    max-width: 100%;
+  }
+  .lf-bill {
+    padding: 22px;
+    min-height: 420px;
+  }
+  .lf-bill:after {
+    background: linear-gradient(0deg, #160b09fa, #160b0980 68%, transparent);
+  }
+  .lf-copy h1 {
+    font-size: 49px;
+  }
+  .lf-fields select,
+  .lf-pair {
+    gap: 10px;
+  }
+  .lf-strip span {
+    display: none;
+  }
+  .lf-strip {
+    display: grid;
+  }
+  .st-fields {
+    gap: 10px;
+  }
+  .lf-page .lf-tools button {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+}
+.lf-lens {
+  background: #241d1a;
+  color: #ffdfba;
+  border-radius: 99px;
+  padding: 10px;
+  font-size: 13px;
+}
+.lf-bill .lf-real {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  animation: lf-rise 0.75s ease-out;
+}

@@ -1,0 +1,120 @@
+/* Collection spreads */
+.retrospective {
+  padding: 0 var(--gutter);
+  margin: 0 0 clamp(40px, 5vw, 120px);
+}
+.retrospective > a {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 3vw;
+  border-top: var(--rule);
+  border-bottom: var(--rule);
+  align-items: center;
+  padding: 24px 0;
+}
+.retrospective .folio {
+  color: var(--color-primary-hi);
+}
+.cinema .jf-home .retrospective h2 {
+  font: 500 clamp(36px, 4.35vw, 106px) / 1.08 var(--jf-serif);
+  margin: 18px 0;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.retrospective p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.retrospective .jf-link {
+  margin-top: 24px;
+}
+.retrospective:hover .jf-link {
+  color: var(--color-primary-hi);
+}
+.montage {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  height: clamp(220px, 24vw, 600px);
+}
+.montage figure {
+  flex: 1;
+  isolation: isolate;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-surface);
+  transition: flex 0.85s var(--ease-film);
+}
+.montage figure:first-child {
+  flex: 3;
+}
+.montage img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.montage figcaption {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  font: 12px var(--print);
+  text-shadow: 0 0 4px black;
+}
+.montage:has(figure:hover) figure:not(:hover) {
+  flex: 1;
+}
+.montage figure:hover {
+  flex: 4;
+}
+.photo-wall button {
+  position: relative;
+  isolation: isolate;
+}
+.photo-wall button:after {
+  position: absolute;
+  content: "↗";
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: #10100ebf;
+  height: 36px;
+  width: 36px;
+  opacity: 0;
+  transition: 0.32s;
+}
+.photo-wall button:is(:hover, :focus-visible):after {
+  opacity: 1;
+}
+@media (max-width: 740px) {
+  .retrospective > a {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .montage {
+    height: 48vw;
+    grid-row: 1;
+  }
+  .montage figcaption {
+    left: 7px;
+    bottom: 7px;
+  }
+  .retrospective .jf-link {
+    margin-top: 14px;
+  }
+  .cinema .jf-home .retrospective h2 {
+    margin: 10px 0;
+  }
+  .photo-wall {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 9px;
+  }
+  .cinema[data-page="photos"] .atlas a.group p:first-of-type {
+    font-size: 15px;
+    padding: 30px 9px 9px;
+  }
+}

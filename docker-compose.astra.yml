@@ -1,0 +1,12 @@
+# Optional overlay. The file lives on the Docker host and is readable by the API uid.
+services:
+  backend:
+    environment:
+      AGENT_CONFIG_FILE: /run/secrets/astra.env
+    volumes:
+      - type: bind
+        source: ${ASTRA_CONFIG_PATH:?Absolute host path to the private Astra configuration}
+        target: /run/secrets/astra.env
+        read_only: true
+        bind:
+          create_host_path: false

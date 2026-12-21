@@ -1,0 +1,19 @@
+{
+  "palette": {
+    "title": "Search",
+    "placeholder": "Search movies, shows, people…",
+    "searching": "Searching…",
+    "empty": "Nothing found for \"{{query}}\"",
+    "hint": "Type at least 2 characters to search the catalogue.",
+    "navigateHint": "↑↓ to move · Enter to open",
+    "seeAll": "See all results",
+    "groups": {
+      "movie": "Movies",
+      "episode": "Episodes",
+      "media": "Shows",
+      "content": "Libraries",
+      "genre": "Genres",
+      "tag": "Cast & crew"
+    }
+  }
+}

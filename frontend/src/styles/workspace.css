@@ -1,0 +1,261 @@
+/* The lobby */
+.jf-login {
+  display: grid;
+  grid-template-columns: minmax(420px, 43%) 1fr;
+  background: var(--ink);
+  padding: 18px;
+  isolation: isolate;
+}
+.login-photo {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: 8px;
+  background: url("/lume/lume.webp") 85% center/cover;
+  animation: expose 1.05s var(--ease-film);
+}
+.login-rays {
+  position: absolute;
+  width: 66%;
+  aspect-ratio: 1;
+  left: -32%;
+  top: 50%;
+  translate: 0 -50%;
+  color: #ff7844;
+  animation: spin-iris 95s linear infinite;
+  mix-blend-mode: screen;
+}
+.login-rays i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 34%;
+  width: 1.2px;
+  transform-origin: 50% 147%;
+  background: currentColor;
+}
+.jf-login-panel {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: center;
+  width: min(71%, 430px);
+  margin: 5vh 0;
+}
+.jf-login h1 {
+  font-size: clamp(54px, 5.65vw, 124px);
+  margin: clamp(38px, 7vh, 90px) 0 38px;
+}
+.jf-login h1 em {
+  color: var(--color-primary-hi);
+}
+.jf-login form label > span {
+  font: 11px var(--print);
+  letter-spacing: 0.13em;
+}
+.jf-login input {
+  background: transparent;
+  border: 0;
+  border-bottom: var(--rule);
+  border-radius: 0;
+  backdrop-filter: none;
+  padding: 10px 36px 13px 0;
+  font-size: 16px;
+}
+.jf-login form {
+  gap: 22px;
+}
+.jf-login form .jf-play {
+  border-radius: 6px;
+  min-height: 52px;
+}
+@media (max-width: 740px) {
+  .jf-login {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+    padding: clamp(180px, 29dvh, 300px) 0 36px;
+  }
+  .jf-login-panel {
+    width: min(86%, 430px);
+    margin: 0;
+  }
+  .login-photo {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 56%;
+    z-index: -1;
+    mask-image: linear-gradient(black 25%, transparent);
+    background-position: 85% 39%;
+  }
+  .login-rays {
+    top: 38%;
+  }
+  .jf-login h1 {
+    font-size: clamp(41px, 11vw, 70px);
+    margin: 22px 0 32px;
+  }
+  .jf-login h1 em {
+    display: inline;
+  }
+}
+
+/* Studio */
+.jf-studio {
+  padding-top: 20px;
+}
+.jf-studio > .jf-row {
+  border-top: var(--rule);
+  padding-top: 20px;
+}
+.jf-studio .jf-display {
+  font-size: clamp(52px, 5.8vw, 90px);
+}
+.jf-studio[data-editing="true"] .jf-display {
+  font-size: clamp(35px, 4.5vw, 72px);
+  line-height: 1.12;
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(215px, 22%) minmax(0, 1fr);
+  gap: 4vw;
+  align-items: start;
+}
+.jf-counts {
+  position: sticky;
+  top: 25px;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.jf-counts button {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 14px;
+  line-height: 1.3;
+  font-size: 14px;
+  border-bottom: var(--rule);
+  transition: 0.3s;
+}
+.jf-counts strong {
+  font-size: clamp(16px, 1.45vw, 32px);
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.jf-counts button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+}
+.jf-studio .jf-prompt {
+  width: 100%;
+  background: #1e1d1b;
+  border-radius: 6px;
+  margin: 0 0 20px;
+}
+.jf-studio .jf-prompt button {
+  border-radius: 4px;
+}
+.jf-list {
+  gap: 0 2vw;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.jf-list a {
+  padding: 14px 8px;
+  min-width: 0;
+}
+.jf-list a span {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.jf-list a small {
+  font: 12px/1.8 var(--print);
+}
+.jf-list a svg {
+  color: var(--color-primary-hi);
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.jf-list img {
+  height: 78px;
+  width: 54px;
+}
+.jf-editor {
+  gap: 3.6vw;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+}
+.jf-editor > aside {
+  padding: clamp(20px, 2.4vw, 48px);
+  background: #1a1917;
+  border-radius: 7px;
+}
+.jf-editor aside h2 {
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.jf-editor label :is(input:not([type="checkbox"]), textarea) {
+  border-radius: 4px;
+  background: #1b1b19;
+}
+.jf-editor label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.jf-editor .jf-preview {
+  background: var(--ink);
+}
+.jf-editor .jf-prompt {
+  background: var(--ink);
+}
+.jf-editor .jf-prompt input {
+  width: 0;
+}
+.jf-editor details {
+  border-top: var(--rule);
+  overflow-wrap: anywhere;
+}
+.jf-editor details pre {
+  white-space: pre-wrap;
+  overflow: auto;
+}
+@media (max-width: 900px) {
+  .workbench,
+  .jf-editor {
+    display: block;
+  }
+  .jf-counts {
+    display: flex;
+    overflow-x: auto;
+    position: static;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .jf-counts button {
+    flex: none;
+    display: block;
+    border: var(--rule);
+    padding: 12px 16px;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+  .jf-counts strong {
+    font-size: 22px;
+  }
+  .jf-editor aside {
+    margin-top: 32px;
+  }
+  .jf-list {
+    grid-template-columns: 1fr;
+  }
+}

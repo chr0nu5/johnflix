@@ -1,0 +1,16 @@
+astra.env
+**/astra.env
+.env
+.env.*
+**/.env
+**/.env.*
+**/__pycache__/
+**/*.pyc
+*.sql
+*.sqlite3
+*.log
+.venv/
+venv/
+tmp/
+.git/
+celerybeat-schedule*

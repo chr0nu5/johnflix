@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "build": 2,
+  "source": "730f010d3d825fe7e7856168e6e8cfe2640394a6296b6ec432d0f1999121fe54",
+  "android": "Native Media3 initial release. Verified login, remote navigation, series, playback, progress, next episode and cancellation in the Android TV emulator. Discovery uses rows. No inline previews.",
+  "tvos": "Shared build number and Matin\u00ea handoff. Verified Swift contracts for home, progress and next episodes, plus a Release simulator build. Device distribution remains separate."
+}

@@ -1,0 +1,44 @@
+{
+  "name": "johnflix-desktop-mac",
+  "version": "2.1.1",
+  "description": "JohnFLIX desktop for macOS",
+  "private": true,
+  "author": "JohnFLIX contributors",
+  "main": "main.js",
+  "scripts": {
+    "prepare:icon": "bash ./scripts/generate-mac-icon.sh",
+    "start": "npm run prepare:icon && electron .",
+    "dist:mac": "npm run prepare:icon && electron-builder --mac dmg zip --publish never",
+    "dist:mac:app": "npm run prepare:icon && electron-builder --mac dir --publish never",
+    "install:setup": "bash ./scripts/install-and-setup.sh"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "br.dev.johnflix.desktop",
+    "productName": "Johnflix",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "dmg": {
+      "title": "Johnflix Installer"
+    }
+  }
+}

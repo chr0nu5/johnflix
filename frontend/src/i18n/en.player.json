@@ -1,0 +1,105 @@
+{
+  "player": {
+    "notFound": "Content not found",
+    "backHome": "Back to home",
+    "loading": "Preparing playback…",
+    "play": "Play",
+    "pause": "Pause",
+    "buffering": "Buffering",
+    "playbackError": {
+      "legacy": "This file is in FLV format and needs conversion for browser playback.",
+      "title": "Playback could not continue",
+      "network": "The media connection failed after several attempts.",
+      "media": "The browser encountered an error while decoding this media.",
+      "unsupported": "This browser does not support this media format.",
+      "retry": "Try again"
+    },
+    "seek": "Seek",
+    "skipBack": "Back 10 seconds (←)",
+    "skipForward": "Forward 10 seconds (→)",
+    "volume": "Volume",
+    "mute": "Mute (M)",
+    "unmute": "Unmute (M)",
+    "speed": "Playback speed",
+    "speedNormal": "Normal",
+    "quality": "Quality",
+    "qualityAuto": "Auto",
+    "audio": "Audio track",
+    "audioOriginal": "Original video audio",
+    "subtitlesOn": "Turn subtitles on",
+    "subtitlesOff": "Turn subtitles off",
+    "fitFill": "Fill screen (X)",
+    "fitContain": "Fit to screen (X)",
+    "fullscreenEnter": "Fullscreen (F)",
+    "fullscreenExit": "Exit fullscreen (F)",
+    "pip": {
+      "move": "Move window",
+      "expand": "Back to full player",
+      "send": "Watch in mini player (P)"
+    },
+    "sync": {
+      "title": "Subtitle sync",
+      "reset": "Reset",
+      "open": "Subtitle sync (admin)",
+      "close": "Close subtitle sync"
+    },
+    "ai": {
+      "start": "AI subtitles — start",
+      "processing": "AI subtitles — processing {{progress}}%",
+      "active": "AI subtitles — on",
+      "available": "AI subtitles — ready",
+      "failed": "AI subtitles — error"
+    },
+    "playlistMenu": {
+      "add": "Add to playlist",
+      "empty": "No playlists yet"
+    },
+    "nextUp": {
+      "nextEpisode": "Next episode",
+      "next": "Next",
+      "playingIn": "Playing in {{seconds}}s",
+      "playNow": "Play now",
+      "cancel": "Cancel"
+    },
+    "xray": {
+      "movieInfo": "Movie info",
+      "episodeInfo": "Episode info",
+      "rating": "Rating",
+      "votes": "({{votes}}k votes)",
+      "language": "Language",
+      "budget": "Budget",
+      "revenue": "Revenue",
+      "genres": "Genres",
+      "cast": "Cast",
+      "show": "Show",
+      "episode": "Episode",
+      "season": "Season",
+      "connected": "Connected to {{title}}"
+    },
+    "pausedOverlay": {
+      "alsoLike": "You may also like",
+      "playlist": "Playlist: {{name}}",
+      "previous": "← Previous",
+      "next": "Next →"
+    },
+    "orbit": {
+      "heading": "In this movie's orbit",
+      "resume": "Resume the movie",
+      "reasons": {
+        "similar_now": "Same vibe",
+        "similar_taste": "Matches your taste",
+        "because_you_watched": "Because you watched…",
+        "new_for_you": "New for you",
+        "trending_now": "Trending now",
+        "because_you_liked": "Because you liked…",
+        "fallback": "Picked for you"
+      }
+    },
+    "exit": {
+      "title": "Leave and go home?",
+      "subtitle": "Your progress is saved automatically.",
+      "confirm": "Yes (Enter)",
+      "cancel": "Cancel (Esc)"
+    }
+  }
+}

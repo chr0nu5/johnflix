@@ -1,0 +1,105 @@
+{
+  "player": {
+    "notFound": "Conteúdo não encontrado",
+    "backHome": "Voltar ao início",
+    "loading": "Preparando a reprodução…",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "buffering": "Carregando",
+    "playbackError": {
+      "legacy": "Este arquivo está em FLV e precisa ser convertido para tocar no navegador.",
+      "title": "Não foi possível continuar a reprodução",
+      "network": "A conexão com o arquivo de mídia falhou após algumas tentativas.",
+      "media": "O navegador encontrou um erro ao decodificar esta mídia.",
+      "unsupported": "Este navegador não oferece suporte ao formato desta mídia.",
+      "retry": "Tentar novamente"
+    },
+    "seek": "Buscar posição",
+    "skipBack": "Voltar 10 segundos (←)",
+    "skipForward": "Avançar 10 segundos (→)",
+    "volume": "Volume",
+    "mute": "Silenciar (M)",
+    "unmute": "Ativar som (M)",
+    "speed": "Velocidade",
+    "speedNormal": "Normal",
+    "quality": "Qualidade",
+    "qualityAuto": "Automática",
+    "audio": "Faixa de áudio",
+    "audioOriginal": "Original do vídeo",
+    "subtitlesOn": "Ativar legendas",
+    "subtitlesOff": "Desativar legendas",
+    "fitFill": "Preencher a tela (X)",
+    "fitContain": "Ajustar à tela (X)",
+    "fullscreenEnter": "Tela cheia (F)",
+    "fullscreenExit": "Sair da tela cheia (F)",
+    "pip": {
+      "move": "Mover janela",
+      "expand": "Voltar ao player",
+      "send": "Assistir no mini player (P)"
+    },
+    "sync": {
+      "title": "Sincronia da legenda",
+      "reset": "Zerar",
+      "open": "Sincronia da legenda (admin)",
+      "close": "Fechar sincronia da legenda"
+    },
+    "ai": {
+      "start": "AI Legendas — iniciar",
+      "processing": "AI Legendas — processando {{progress}}%",
+      "active": "AI Legendas — ativo",
+      "available": "AI Legendas — disponível",
+      "failed": "AI Legendas — erro"
+    },
+    "playlistMenu": {
+      "add": "Adicionar à playlist",
+      "empty": "Nenhuma playlist ainda"
+    },
+    "nextUp": {
+      "nextEpisode": "Próximo episódio",
+      "next": "A seguir",
+      "playingIn": "Reproduzindo em {{seconds}}s",
+      "playNow": "Assistir agora",
+      "cancel": "Cancelar"
+    },
+    "xray": {
+      "movieInfo": "Sobre o filme",
+      "episodeInfo": "Sobre o episódio",
+      "rating": "Nota",
+      "votes": "({{votes}}k votos)",
+      "language": "Idioma",
+      "budget": "Orçamento",
+      "revenue": "Bilheteria",
+      "genres": "Gêneros",
+      "cast": "Elenco",
+      "show": "Série",
+      "episode": "Episódio",
+      "season": "Temporada",
+      "connected": "Conectado a {{title}}"
+    },
+    "pausedOverlay": {
+      "alsoLike": "Você também pode gostar",
+      "playlist": "Playlist: {{name}}",
+      "previous": "← Anterior",
+      "next": "Próximo →"
+    },
+    "orbit": {
+      "heading": "Na órbita deste filme",
+      "resume": "Continuar o filme",
+      "reasons": {
+        "similar_now": "Na mesma vibe",
+        "similar_taste": "Com a sua cara",
+        "because_you_watched": "Porque você viu…",
+        "new_for_you": "Novidade para você",
+        "trending_now": "Em alta agora",
+        "because_you_liked": "Porque você curtiu…",
+        "fallback": "Escolhido para você"
+      }
+    },
+    "exit": {
+      "title": "Sair e voltar ao início?",
+      "subtitle": "Seu progresso é salvo automaticamente.",
+      "confirm": "Sim (Enter)",
+      "cancel": "Cancelar (Esc)"
+    }
+  }
+}

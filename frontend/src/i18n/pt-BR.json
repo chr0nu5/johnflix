@@ -1,0 +1,211 @@
+{
+  "common": {
+    "loading": "Carregando…",
+    "error": "Algo deu errado",
+    "retry": "Tentar novamente",
+    "empty": "Nada por aqui ainda",
+    "loadMore": "Carregar mais",
+    "seeAll": "Ver tudo",
+    "play": "Assistir",
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "search": "Buscar",
+    "restricted": "Restrito",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "close": "Fechar",
+    "seeAllTotal": "Ver tudo · {{count}}"
+  },
+  "nav": {
+    "home": "Hoje",
+    "movies": "Filmes",
+    "explore": "Explorar",
+    "collections": "Mostras",
+    "search": "Buscar",
+    "watchlist": "Minha lista",
+    "profile": "Perfil",
+    "photos": "Fotos",
+    "myPlaylists": "Minhas playlists",
+    "genres": "Gêneros",
+    "tags": "Tags",
+    "libraries": "Bibliotecas",
+    "allContents": "Todas as bibliotecas",
+    "logout": "Sair",
+    "menu": "Menu"
+  },
+  "login": {
+    "title": "Bem-vindo de volta",
+    "subtitle": "Entre para continuar assistindo",
+    "email": "Email",
+    "password": "Senha",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "submit": "Entrar",
+    "signingIn": "Entrando…",
+    "errorRequired": "Informe seu email e senha",
+    "errorInvalid": "Email ou senha inválidos"
+  },
+  "home": {
+    "recentlyAdded": "Adicionados recentemente",
+    "continueWatching": "Continue assistindo",
+    "recommended": "Recomendados para você",
+    "collection": "Coleção: {{name}}",
+    "moreInfo": "Mais informações",
+    "surpriseMe": "Me surpreenda",
+    "surprising": "Escolhendo…",
+    "coverageTitle": "Sua exploração",
+    "coverageHint": "Explorar o catálogo",
+    "coverageLabel": "{{pct}}% da biblioteca explorada",
+    "coverageSubtitle": "{{seen}} de {{total}} títulos explorados — toque para descobrir mais",
+    "moods": {
+      "laugh": "Me faz rir",
+      "thrill": "Quero sustos",
+      "action": "Dose de ação",
+      "love": "Algo romântico",
+      "wonder": "Me impressiona",
+      "feels": "Quero chorar",
+      "magic": "Pura magia"
+    },
+    "jumpBackIn": "Continue de onde parou",
+    "minutesLeft_one": "resta {{count}} min",
+    "minutesLeft_other": "restam {{count}} min",
+    "collectionKicker": "Coleção",
+    "collectionCount_one": "{{count}} título",
+    "collectionCount_other": "{{count}} títulos",
+    "collectionSince": "desde {{year}}",
+    "collectionOpen": "Abrir a coleção",
+    "previewMute": "Silenciar preview",
+    "previewUnmute": "Preview com som"
+  },
+  "player": {
+    "notFound": "Conteúdo não encontrado",
+    "backHome": "Voltar ao início",
+    "loading": "Preparando a reprodução…"
+  },
+  "profile": {
+    "title": "Perfil",
+    "account": "Conta",
+    "username": "Usuário",
+    "email": "Email",
+    "name": "Nome",
+    "admin": "Administrador",
+    "language": "Idioma",
+    "restrictedActive": "Modo restrito ativo",
+    "recentlyWatched": "Vistos recentemente",
+    "recentlyWatchedHint": "Retome de onde parou",
+    "started": "iniciados",
+    "completed": "concluídos",
+    "series": "séries",
+    "movie": "Filme",
+    "episode": "Episódio",
+    "noActivity": "Seu histórico aparecerá aqui assim que você começar a assistir."
+  },
+  "explore": {
+    "title": "Explorar",
+    "subtitle": "Deslize para a direita se gostar ou para a esquerda para ver outra sugestão.",
+    "like": "Curtir",
+    "skip": "Pular",
+    "emptyDeck": "Você já viu todas as sugestões de hoje.",
+    "reload": "Ver mais sugestões",
+    "keyboardHint": "← Pular　→ Curtir　Enter Assistir"
+  },
+  "collections": {
+    "title": "Coleções",
+    "empty": "Nenhuma coleção ainda"
+  },
+  "watchlist": {
+    "title": "Minha lista",
+    "empty": "Sua lista está vazia"
+  },
+  "moviesPage": {
+    "title": "Filmes"
+  },
+  "contentsPage": {
+    "title": "Bibliotecas",
+    "viewAll": "Ver tudo"
+  },
+  "mediaPage": {
+    "season": "Temporada {{number}}",
+    "episodes": "Episódios",
+    "continueWatching": "Continuar · T{{season}} E{{episode}}"
+  },
+  "genresPage": {
+    "title": "Gêneros"
+  },
+  "tagsPage": {
+    "title": "Tags"
+  },
+  "searchPage": {
+    "title": "Buscar",
+    "placeholder": "Busque títulos, gêneros, tags…",
+    "typeToSearch": "Digite para buscar no catálogo",
+    "noResults": "Nenhum resultado para \"{{query}}\"",
+    "castPlaceholder": "Filtrar por elenco ou equipe…",
+    "selectedTag": "Selecionado"
+  },
+  "photosPage": {
+    "title": "Galerias de fotos",
+    "photos_one": "{{count}} foto",
+    "photos_other": "{{count}} fotos"
+  },
+  "playlistsPage": {
+    "title": "Minhas playlists",
+    "empty": "Você ainda não tem playlists",
+    "titles_one": "{{count}} título",
+    "titles_other": "{{count}} títulos"
+  },
+  "browsePage": {
+    "title": "Navegar"
+  },
+  "notFoundPage": {
+    "title": "Perdido no espaço",
+    "message": "Esta página não existe.",
+    "backHome": "Voltar ao início"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados."
+  },
+  "sort": {
+    "label": "Ordenar",
+    "newest": "Adicionados recentemente",
+    "oldest": "Mais antigos",
+    "recentlyAdded": "Adicionados recentemente",
+    "titleAz": "Título A–Z",
+    "titleZa": "Título Z–A",
+    "releaseNew": "Lançamento (mais novo)",
+    "releaseOld": "Lançamento (mais antigo)",
+    "mostViewed": "Mais vistos",
+    "durationLong": "Mais longos",
+    "durationShort": "Mais curtos",
+    "mostPhotos": "Mais fotos",
+    "curated": "Curadoria para você",
+    "topRated": "Melhor avaliados",
+    "bestMatch": "Mais relevantes"
+  },
+  "watchlistBtn": {
+    "add": "Minha lista",
+    "remove": "Na minha lista"
+  },
+  "playlists": {
+    "new": "Nova playlist",
+    "create": "Criar",
+    "createTitle": "Criar playlist",
+    "rename": "Renomear",
+    "renameTitle": "Renomear playlist",
+    "delete": "Excluir playlist",
+    "confirmDelete": "Confirmar?",
+    "removeMovie": "Remover desta playlist",
+    "removeItem": "Remover desta playlist",
+    "addTo": "Adicionar à playlist",
+    "namePlaceholder": "Nome da playlist…",
+    "emptyHint": "Nenhuma playlist ainda — crie a primeira abaixo."
+  },
+  "lightbox": {
+    "label": "Visualizador de fotos",
+    "counter": "{{current}} / {{total}}",
+    "previous": "Foto anterior",
+    "next": "Próxima foto",
+    "goTo": "Ir para a foto {{number}}",
+    "openPhoto": "Abrir foto {{number}}"
+  }
+}

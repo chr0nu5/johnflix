@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/*
+ * Lume foundation.
+ * White-label: runtime values from GET /config/ may override
+ * --color-primary / --color-accent via inline styles on <html>.
+ */
+@theme {
+  /* Lume */
+  --color-bg: #0e0e0e;
+  --color-bg-elevated: #171716;
+  --color-surface: #232321;
+  --color-surface-glass: rgb(30 29 27 / 0.88);
+  --color-border: rgb(232 229 213 / 0.12);
+  --color-text: #fffbf3;
+  --color-text-muted: #b8b9b6;
+  --color-primary: #ff693d;
+  --color-primary-hi: #ff946d;
+  --color-accent: #d8481e;
+  --color-aurora-2: #ff9f45;
+  --color-danger: #ff6a3d;
+  --color-success: #34d399;
+
+  --radius-card: 6px;
+  --radius-pill: 999px;
+
+  --shadow-glow: 0 0 40px rgb(255 105 61 / 0.28);
+  --shadow-card: 0 24px 60px -18px rgb(0 0 0 / 0.75);
+  --shadow-lift:
+    0 34px 80px -20px rgb(0 0 0 / 0.85), 0 0 50px rgb(255 105 61 / 0.2);
+
+  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* Warm highlights */
+  --gradient-aurora: linear-gradient(115deg, #ff804f, #ff693d 65%, #ff8054);
+  /* Raw triplet for utilities that need alpha variants of the accent. */
+  --primary-rgb: 255 105 61;
+  --primary-hi-rgb: 255 148 109;
+  color-scheme: dark;
+}
+
+/* Hidden ("restricted") mode: the identity deepens into wine. */
+:root[data-mode="restricted"] {
+  --color-primary: #8e1f3f;
+  --color-primary-hi: #c04566;
+  --color-accent: #5c1027;
+  --color-aurora-2: #d98ca0;
+  --gradient-aurora: linear-gradient(
+    135deg,
+    #a62c4f 0%,
+    #6e1530 55%,
+    #d98ca0 120%
+  );
+  --shadow-glow: 0 0 40px rgb(142 31 63 / 0.32);
+  --primary-rgb: 142 31 63;
+  --primary-hi-rgb: 192 69 102;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--primary-rgb) / 0.35);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Glass panel */
+@utility glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--color-border);
+}
+
+/* Hide scrollbars but keep scrollability (rails) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Aurora gradient surface */
+@utility bg-aurora {
+  background-image: var(--gradient-aurora);
+}
+
+/*
+ * Apple TV-style artwork tile: large rounded card that lifts on
+ * hover/focus with a deep shadow, an aurora edge and a specular sweep.
+ */
+@utility tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateZ(0);
+}
+
+.group:hover .tile,
+.group:focus-visible .tile,
+a:focus-visible > .tile {
+  transform: scale(1.05) translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  transition: border-color 0.35s ease;
+  pointer-events: none;
+}
+
+.group:hover .tile::after,
+a:focus-visible > .tile::after {
+  border-color: rgb(var(--primary-hi-rgb) / 0.55);
+}
+
+/* Specular sweep across the artwork on hover */
+.tile-sheen {
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgb(246 239 241 / 0.14) 50%,
+    transparent 58%
+  );
+  transform: translateX(-70%) rotate(0.001deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.group:hover .tile-sheen {
+  transform: translateX(70%) rotate(0.001deg);
+}
+
+/* Ambient aurora field behind heroes/sections (very low, adds depth) */
+@utility ambient {
+  position: relative;
+}
+
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      58% 42% at 12% 0%,
+      rgb(var(--primary-rgb) / 0.13),
+      transparent 62%
+    ),
+    radial-gradient(48% 38% at 88% 8%, rgb(255 159 69 / 0.06), transparent 60%),
+    radial-gradient(
+      70% 55% at 50% 115%,
+      rgb(var(--primary-rgb) / 0.1),
+      transparent 65%
+    );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .group:hover .tile {
+    transform: none;
+    transition: none;
+  }
+  .tile-sheen {
+    display: none;
+  }
+}
+
+/* Skeleton shimmer — subtle blue-tinted, never pure gray */
+@utility skeleton {
+  border-radius: var(--radius-card);
+  background: linear-gradient(90deg, #191918 25%, #272623 37%, #191918 63%);
+  background-size: 400px 100%;
+  animation: nova-shimmer 1.4s ease infinite;
+}
+
+@keyframes nova-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

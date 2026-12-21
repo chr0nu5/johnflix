@@ -1,0 +1,50 @@
+{
+  "agent": {
+    "open": "Talk to {{name}}",
+    "greeting": "Hey! What are we watching?",
+    "greetingNamed": "Hey {{name}}! What are we watching?",
+    "hint": "Ask for anything — a mood, an actor, a franchise, or just let me pick.",
+    "placeholder": "Message {{name}}…",
+    "send": "Send",
+    "sending": "…",
+    "quick": {
+      "surprise": { "label": "Surprise me", "prompt": "Surprise me with something to watch tonight" },
+      "missing": { "label": "What am I missing?", "prompt": "What good titles am I missing in my library?" },
+      "mood": { "label": "Pick by mood", "prompt": "I want something light and funny" },
+      "continue": { "label": "Continue watching", "prompt": "Where did I leave off in my series?" }
+    },
+    "tools": {
+      "working": "Working on it…",
+      "searching": "Searching the catalogue…",
+      "browsingGenres": "Looking through genres…",
+      "browsingCast": "Looking through the cast…",
+      "picking": "Picking something for you…",
+      "digging": "Digging for hidden gems…",
+      "stats": "Checking your stats…",
+      "exploring": "Finding unexplored titles…",
+      "series": "Checking your series progress…",
+      "playlist": "Building the playlist…",
+      "watchlist": "Updating your watchlist…",
+      "mood": "Matching your mood…",
+      "comparing": "Comparing titles…",
+      "navigating": "Taking you there…"
+    },
+    "nav": {
+      "player": "Taking you to the title…",
+      "playlist": "Opening your playlist…",
+      "details": "Opening the details…",
+      "generic": "Taking you there…"
+    },
+    "subtitles": {
+      "enabled": "AI subtitles requested ({{language}}). They'll appear in the player shortly.",
+      "restricted": "AI subtitles can only be enabled by an administrator."
+    },
+    "errors": {
+      "unconfigured": "The assistant isn't configured on this server yet.",
+      "auth": "Your session expired. Please sign in again.",
+      "notfound": "That conversation is no longer available.",
+      "network": "Connection lost. Please try again.",
+      "server": "Something went wrong. Please try again."
+    }
+  }
+}

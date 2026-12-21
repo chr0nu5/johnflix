@@ -1,0 +1,19 @@
+{
+  "palette": {
+    "title": "Busca",
+    "placeholder": "Busque filmes, séries, pessoas…",
+    "searching": "Buscando…",
+    "empty": "Nada encontrado para \"{{query}}\"",
+    "hint": "Digite ao menos 2 caracteres para buscar no catálogo.",
+    "navigateHint": "↑↓ para navegar · Enter para abrir",
+    "seeAll": "Ver todos os resultados",
+    "groups": {
+      "movie": "Filmes",
+      "episode": "Episódios",
+      "media": "Séries",
+      "content": "Bibliotecas",
+      "genre": "Gêneros",
+      "tag": "Elenco e equipe"
+    }
+  }
+}

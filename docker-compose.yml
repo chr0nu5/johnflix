@@ -1,0 +1,126 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-johnflix}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the project .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_johnflix:/var/lib/postgresql/data
+    networks:
+      - johnflix
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-johnflix}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    networks:
+      - johnflix
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      # Uncomment to skip tests during build (faster for development)
+      # args:
+      #   SKIP_TESTS: "true"
+    env_file:
+      - ./backend/.env
+    environment:
+      - ENVIRONMENT=development
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks:
+      - johnflix
+    volumes:
+      - ./backend:/app
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/config/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  celery_worker:
+    build: ./backend
+    entrypoint: [ "/app/celery_entrypoint.sh" ]
+    command: celery -A celery_app worker --loglevel=info --without-mingle
+    env_file:
+      - ./backend/.env
+    environment:
+      - ENVIRONMENT=development
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - johnflix
+    volumes:
+      - ./backend:/app
+
+  celery_worker_subtitles:
+    build: ./backend
+    entrypoint: [ "/app/celery_entrypoint.sh" ]
+    command: celery -A celery_app worker --loglevel=info --queues=subtitles_ai --concurrency=2 --prefetch-multiplier=1 --without-mingle --without-gossip --without-heartbeat
+    env_file:
+      - ./backend/.env
+    environment:
+      - ENVIRONMENT=development
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - johnflix
+    volumes:
+      - ./backend:/app
+
+  celery_beat:
+    build: ./backend
+    entrypoint: [ "/app/celery_entrypoint.sh" ]
+    command: celery -A celery_app beat --loglevel=info --schedule=/app/tmp/celerybeat-schedule
+    env_file:
+      - ./backend/.env
+    environment:
+      - ENVIRONMENT=development
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - johnflix
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:5173"
+    networks:
+      - johnflix
+    volumes:
+      - ./frontend:/app
+
+volumes:
+  db_johnflix:
+
+networks:
+  johnflix:
+    driver: bridge

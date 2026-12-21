@@ -1,0 +1,747 @@
+:root {
+  --ease-film: cubic-bezier(0.2, 0.72, 0.15, 1);
+  --jf-line: 1px solid #fffbf32b;
+}
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+}
+:root:not([data-mode]) .bg-aurora.text-white {
+  color: #170d09;
+}
+.jf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.072em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.jf-brand b {
+  font-weight: 600;
+}
+.jf-astra,
+.jf-round,
+.jf-sequence button,
+.jf-tools a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: var(--jf-line);
+  border-radius: 40px;
+  height: 39px;
+  font-size: 14px;
+  font-weight: 540;
+  background: #0b0e0f50;
+  backdrop-filter: blur(14px);
+  transition: 0.35s var(--ease-film);
+}
+.jf-astra svg,
+.jf-wave,
+.jf-row > a svg,
+.jf-link svg {
+  color: var(--color-primary);
+}
+.jf-astra:hover,
+.jf-round:hover,
+.jf-sequence button:hover,
+.jf-controls button:hover,
+.jf-tools a:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+.jf-astra:hover svg {
+  animation: jf-pulse 0.65s infinite alternate;
+}
+.jf-round,
+.jf-sequence button,
+.jf-tools a {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+}
+.jf-display {
+  font-family: var(--jf-serif);
+  font-size: clamp(60px, 6.7vw, 126px);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  animation: jf-title 0.85s var(--ease-film) both;
+}
+.jf-display em {
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  padding-right: 0.09em;
+}
+.jf-login {
+  position: relative;
+  min-height: 100dvh;
+}
+.jf-login-panel {
+  animation: jf-rise 0.75s var(--ease-film);
+}
+.jf-login em {
+  display: block;
+}
+.jf-login input {
+  border: var(--jf-line);
+  border-radius: 10px;
+  padding-block: 15px;
+}
+.jf-login input:focus {
+  border-color: var(--color-primary);
+}
+.jf-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--color-primary);
+  color: #1d100b;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 46px;
+  line-height: 1;
+  padding: 0 28px;
+  border-radius: 40px;
+  transition: 0.34s var(--ease-film);
+}
+[data-mode] .jf-play {
+  color: white;
+}
+.jf-play:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 34px rgb(var(--primary-rgb) / 0.24);
+  background: var(--color-primary-hi);
+}
+.jf-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-primary-hi);
+  font: 620 11px var(--font-sans);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+.jf-kicker:before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: var(--color-primary);
+  animation: jf-mark 0.8s var(--ease-film);
+}
+.jf-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f2ed;
+  font-size: 14px;
+  font-weight: 510;
+  flex-wrap: wrap;
+}
+.jf-meta span + span:before {
+  content: "·";
+  margin-right: 10px;
+  color: #ffffffab;
+}
+.jf-actions {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.jf-actions > .glass,
+.jf-actions > .jf-round {
+  border: var(--jf-line);
+  background: #161b1d88;
+  height: 46px;
+}
+.jf-actions > .size-9,
+.jf-actions > .jf-round {
+  width: 46px;
+}
+.jf-sequence {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.jf-sequence span {
+  font-size: 13px;
+  color: #c7c7c4;
+  letter-spacing: 0.08em;
+  word-spacing: 5px;
+  margin: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.jf-sequence strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.jf-moods {
+  padding: 8px var(--gutter) 48px;
+}
+.jf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.jf-row h2,
+.jf-editor h2,
+.jf-home h2 {
+  font: 540 clamp(24px, 2vw, 36px) / 1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.jf-row > a,
+.jf-link {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  transition: color 0.3s;
+}
+.jf-link:hover,
+.jf-row > a:hover {
+  color: white;
+}
+.jf-link:hover svg,
+.jf-row > a:hover svg {
+  translate: 3px;
+}
+.jf-grid,
+.jf-trio {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.28vw, 26px);
+}
+.jf-grid a,
+.jf-still {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  overflow: hidden;
+  aspect-ratio: 2.04;
+  container-type: size;
+  border-radius: 12px;
+  background: #191d1f;
+  animation: jf-rise 0.65s var(--ease-film) both;
+}
+.jf-grid i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50%;
+  z-index: -2;
+  width: max(100%, 272cqh);
+  height: 100%;
+  background: url("/lume/filmes.webp") no-repeat;
+  background-size: 202% 304%;
+  transition: transform 0.9s var(--ease-film);
+}
+.jf-grid a:after,
+.jf-still:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #05090cf0, transparent 75%);
+}
+.jf-grid a span {
+  padding: 0 0 6% 7%;
+  font: 530 clamp(19px, 1.6vw, 32px) / 1 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.jf-grid a svg {
+  margin: 0 6% 6% 0;
+  transition: 0.55s var(--ease-film);
+}
+.jf-grid a:hover i,
+.jf-trio a:hover img {
+  transform: scale(1.085);
+}
+.jf-grid a:hover svg {
+  transform: translate(3px, -3px);
+  color: var(--color-primary);
+}
+.jf-grid a:nth-child(2),
+.jf-trio article:nth-child(2) .jf-still {
+  animation-delay: 70ms;
+}
+.jf-grid a:nth-child(3),
+.jf-trio article:nth-child(3) .jf-still {
+  animation-delay: 140ms;
+}
+.jf-grid a:nth-child(4) {
+  animation-delay: 210ms;
+}
+.jf-home section :is(h2.px-\[3vw\], .px-\[3vw\]),
+.jf-home section.px-\[3vw\] {
+  padding-inline: var(--gutter);
+}
+.jf-page,
+.jf-film-data {
+  position: relative;
+  isolation: isolate;
+}
+.jf-film-data {
+  padding-top: 0;
+}
+.jf-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--color-text-muted);
+  margin: 20px 0;
+}
+.jf-people a:hover {
+  color: var(--color-primary-hi);
+}
+.jf-pulso {
+  overflow: hidden;
+}
+.jf-page .jf-display,
+.jf-exhibition .jf-display {
+  font-size: clamp(55px, 5.6vw, 104px);
+  margin: 16px 0 35px;
+}
+.jf-wave {
+  position: absolute;
+  z-index: -1;
+  width: 66%;
+  right: -5%;
+  top: 90px;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 42%, #000);
+}
+.jf-wave path {
+  transform-origin: center;
+  animation: jf-wave 7s ease-in-out alternate infinite;
+}
+.jf-wave path:nth-child(3n) {
+  animation-duration: 9s;
+}
+.jf-wave path:nth-child(3n + 1) {
+  animation-duration: 12s;
+}
+.jf-prompt {
+  display: flex;
+  align-items: center;
+  padding: 5px 6px 5px 22px;
+  width: min(100%, 560px);
+  background: #191d1ef2;
+  border: var(--jf-line);
+  border-radius: 30px;
+  margin: 24px 0 18px;
+  gap: 6px;
+}
+.jf-prompt:focus-within {
+  border-color: var(--color-primary);
+}
+.jf-prompt input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  font-size: 15px;
+}
+.jf-prompt button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+.jf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 36px;
+}
+.jf-controls :is(a, button, select) {
+  border: var(--jf-line);
+  font-size: 14px;
+  font-weight: 520;
+  padding: 9px 15px;
+  cursor: pointer;
+  border-radius: 32px;
+  background: #131718;
+  transition: 0.25s;
+}
+.jf-controls [aria-pressed="true"],
+.jf-choice[aria-pressed="true"] {
+  color: var(--color-primary-hi);
+  border-color: var(--color-primary);
+  background: rgb(var(--primary-rgb) / 0.08);
+}
+.jf-trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jf-trio article {
+  position: relative;
+}
+.jf-still {
+  aspect-ratio: 1.83;
+}
+.jf-still img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.85s var(--ease-film);
+}
+.jf-still:after {
+  opacity: 0.55;
+}
+.jf-trio h3 {
+  font: 530 clamp(19px, 1.6vw, 31px) / 1.2 var(--font-display);
+  letter-spacing: -0.025em;
+  margin: 14px 0 6px;
+}
+.jf-trio p,
+.jf-editor p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.jf-tools {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.jf-tools a {
+  width: 36px;
+  height: 36px;
+}
+.jf-numbered .jf-still {
+  aspect-ratio: 1.23;
+}
+.jf-numbered i {
+  font: italic 400 11vw/0.76 var(--jf-serif);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  letter-spacing: -0.09em;
+}
+.jf-exhibition {
+  padding: 10px var(--gutter) 60px;
+}
+.jf-exhibition > .jf-link {
+  margin-top: 28px;
+}
+.jf-editor,
+.jf-list {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8vw;
+}
+.jf-editor label {
+  display: block;
+  font-size: 14px;
+  color: #d4d5d4;
+  margin-bottom: 18px;
+}
+.jf-editor label :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  color: white;
+  font-size: 16px;
+  width: 100%;
+  border: var(--jf-line);
+  border-radius: 9px;
+  padding: 11px 14px;
+  background: var(--color-surface);
+  margin-top: 6px;
+}
+.jf-editor input[type="checkbox"] {
+  margin-left: 10px;
+  accent-color: var(--color-primary);
+}
+.jf-editor summary,
+.jf-editor p {
+  padding: 12px 0;
+}
+.jf-editor small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 16px 0;
+}
+.jf-choice {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 14px;
+  border-bottom: var(--jf-line);
+  font-size: 15px;
+}
+.jf-choice:hover,
+.jf-list a:hover {
+  background: var(--color-surface);
+}
+.jf-preview {
+  padding: 16px;
+  background: #131718;
+  border-radius: 12px;
+}
+.jf-preview b {
+  color: var(--color-primary-hi);
+  display: block;
+}
+.jf-counts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.jf-counts button {
+  border-bottom: var(--jf-line);
+  padding: 18px 0;
+  text-align: left;
+  color: var(--color-text-muted);
+}
+.jf-counts button[aria-pressed="true"],
+.jf-counts button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-hi);
+}
+.jf-counts strong {
+  display: block;
+  font: 500 36px var(--font-display);
+}
+.jf-list {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 35px;
+}
+.jf-list a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-bottom: var(--jf-line);
+  padding: 12px 0;
+  transition: 0.3s;
+}
+.jf-list img {
+  width: 44px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.jf-list small {
+  display: block;
+  color: var(--color-text-muted);
+}
+.jf-list svg {
+  margin-left: auto;
+  margin-right: 12px;
+}
+.jf-load {
+  position: fixed;
+  z-index: 99;
+  top: 0;
+  height: 2px;
+  background: var(--color-primary);
+  animation: jf-mark 1s infinite;
+  width: 100vw;
+}
+@keyframes jf-camera {
+  from {
+    transform: scale(1.055);
+    filter: brightness(0.7);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+@keyframes jf-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes jf-title {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(12px);
+  }
+  to {
+    clip-path: inset(-20%);
+    transform: translateY(0);
+  }
+}
+@keyframes jf-mark {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@keyframes jf-wave {
+  to {
+    transform: scaleY(0.64) translateY(-12px);
+  }
+}
+@keyframes jf-pulse {
+  to {
+    transform: scaleY(0.55);
+  }
+}
+@media (max-width: 860px) {
+  .jf-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .jf-sequence {
+    gap: 6px;
+  }
+  .jf-wave {
+    opacity: 0.65;
+    top: 125px;
+  }
+  .jf-trio,
+  .jf-editor,
+  .jf-list {
+    grid-template-columns: 1fr;
+  }
+  .jf-trio {
+    gap: 28px;
+  }
+  .jf-numbered i {
+    font-size: 32vw;
+  }
+  .jf-counts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .jf-pulso h1 {
+    font-size: clamp(44px, 9vw, 72px);
+  }
+}
+@media (max-width: 640px) {
+  .jf-brand {
+    font-size: 22px !important;
+  }
+  .jf-brand svg {
+    width: 28px;
+  }
+  .jf-astra {
+    padding: 0 8px;
+  }
+  .jf-display {
+    font-size: clamp(44px, 11.5vw, 64px);
+  }
+  .jf-actions {
+    margin-top: 18px;
+    gap: 7px;
+  }
+  .jf-actions > .glass,
+  .jf-actions > .jf-round {
+    height: 40px;
+  }
+  .jf-actions > .size-9,
+  .jf-actions > .jf-round {
+    width: 40px;
+  }
+  .jf-play,
+  .jf-actions > .glass[aria-pressed] {
+    padding-inline: 15px;
+    font-size: 13px;
+    min-height: 40px;
+    gap: 6px;
+  }
+  .jf-row {
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+  .jf-row h2 {
+    font-size: 21px;
+  }
+  .jf-row > a,
+  .jf-link {
+    font-size: 12px;
+  }
+  .jf-moods .jf-row > a {
+    max-width: 108px;
+    line-height: 1.2;
+  }
+  .jf-grid a {
+    aspect-ratio: 1.55;
+  }
+  .jf-grid a span {
+    font-size: 17px;
+    padding-bottom: 11px;
+  }
+  .jf-grid a svg {
+    width: 17px;
+  }
+  .jf-prompt input {
+    font-size: 14px;
+  }
+  .jf-controls :is(button, select) {
+    font-size: 13px;
+    padding: 8px 11px;
+  }
+  .jf-wave {
+    opacity: 0.42;
+    top: 120px;
+    width: 85%;
+  }
+  .jf-page {
+    padding-top: 88px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.jf-editor fieldset {
+  margin: 20px 0;
+}
+.jf-editor legend {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.jf-editor fieldset input {
+  border: var(--jf-line);
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+  margin: 0 0 12px;
+}
+.jf-editor fieldset button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.jf-editor details p {
+  overflow-wrap: anywhere;
+}
