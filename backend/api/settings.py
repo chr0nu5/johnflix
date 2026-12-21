@@ -112,6 +112,7 @@ MIDDLEWARE = [
     # Serves collected static files (admin CSS/JS) with DEBUG off in prod.
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "core.tv.packaged_viewer",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

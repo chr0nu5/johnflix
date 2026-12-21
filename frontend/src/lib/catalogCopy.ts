@@ -42,7 +42,7 @@ const labels: Record<string, string> = {
 };
 export function catalogCopy(label: string, locale: string) {
   if (!locale.startsWith("pt")) return label;
-  if (Object.hasOwn(labels, label)) return labels[label];
+  if (Object.prototype.hasOwnProperty.call(labels, label)) return labels[label];
   return label
     .replace(/^From the (\d{4})s$/, "Década de $1")
     .replace(/^From (\d{4}) · still unseen$/, "De $1 · você ainda não viu")

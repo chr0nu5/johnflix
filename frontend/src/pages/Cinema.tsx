@@ -1026,7 +1026,7 @@ export default function Cinema() {
                   {!hidden && (
                     <details>
                       <summary>
-                        <Tv size={15} /> Apple TV / Android TV
+                        <Tv size={15} /> Apple TV / Android TV / Samsung / LG
                       </summary>
                       <div className="lf-actions">
                         <input

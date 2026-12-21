@@ -347,7 +347,7 @@ def quality(request):
     PlaybackSample.objects.create(
         hidden=resolve_hidden_mode(request),
         content_hash=obj.hash,
-        client=payload["client"] if payload.get("client") in ("tvOS", "Android TV") else "web",
+        client=payload["client"] if payload.get("client") in ("tvOS", "Android TV", "Tizen", "webOS") else "web",
         media_format="hls" if str(obj.media).endswith(".m3u8") else "mp4",
         startup_ms=limited(stamp, 0, 3600000) if stamp is not None else None,
         stalled_ms=limited(payload.get("stalled_ms", 0), 0, 86400000),

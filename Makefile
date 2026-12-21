@@ -53,15 +53,22 @@ GRADLE ?= gradle
 TV_VERSION = $(shell awk '/^MARKETING_VERSION/ {print $$3}' apple-tv/Version.xcconfig)
 TV_APK = release/JohnFLIX-Android-TV-$(TV_VERSION).apk
 
-.PHONY: tv-review tvos-build tv-release
+.PHONY: tv-review tvos-build smart-tv-build smart-tv-package tv-release
 tv-review: ## Check the feature review against the tracked source
 	$(PYTHON) scripts/tv_review.py
 
 tvos-build: ## Compile the native Apple TV app without distribution credentials
 	xcodebuild -quiet -project apple-tv/JohnFLIX.xcodeproj -scheme JohnFLIX -configuration Release -destination 'generic/platform=tvOS Simulator' -derivedDataPath "$(CURDIR)/release/tvos" CODE_SIGNING_ALLOWED=NO build
 
-tv-release: tv-review ## Validate both TV clients and package a signed Android TV APK
+smart-tv-build: ## Build the Lume apps for Samsung and LG and test their remote controls
+	cd smart-tv && npm ci && npm test && npm run build && npx playwright install chromium && npm run smoke
+
+smart-tv-package: smart-tv-build ## Verify IPK and WGT archives. Set TIZEN_PROFILE for a signed WGT
+	cd smart-tv && npm run package
+
+tv-release: tv-review ## Validate all four TV clients and build local release artifacts
 	@test -n "$$JF_TV_STORE" && test -n "$$JF_TV_PASSWORD" || (echo "See docs/tv-release.md for signing settings"; exit 1)
+	$(MAKE) smart-tv-package
 	apple-tv/check.sh
 	$(MAKE) tvos-build
 	"$(GRADLE)" -p android-tv testDebugUnitTest lintDebug assembleRelease

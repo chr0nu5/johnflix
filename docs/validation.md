@@ -17,6 +17,7 @@ Use uma cópia isolada do banco com scanner, consumo de entrada e geração paga
 - [ ] Peça “comédia de até 90 minutos sem terror”, “um episódio de 24 min” e “sem violência”. Confira os limites e a resposta para dados desconhecidos. Teste “Hoje não” e o veto persistente no diário.
 - [ ] Confira que um comando simples preserva o contador de chamadas. Faça uma pergunta aberta à Astra com o provedor habilitado e confira o custo no Estúdio. A demo não usa o provedor.
 - [ ] Ligue o modo oculto como administrador. Confira a separação do catálogo e do diário, a ausência de chat remoto e de sala de TV. Tente acessar o Estúdio com a conta comum.
+- [ ] Em Samsung Tizen e LG webOS, instale os pacotes de teste apropriados, confira o foco, o teclado virtual, a prévia, o áudio e as legendas. Valide as teclas Voltar e Play, o ponteiro LG, a suspensão e a retomada. Confira também o encerramento da Matinê e o cancelamento do próximo episódio.
 - [ ] No tvOS atualizado, entre em Perfil, receba uma sessão, confirme na TV e tente reutilizar o código. Teste a retomada, o controle remoto e a saída do player.
 
 ## Estúdio e operação

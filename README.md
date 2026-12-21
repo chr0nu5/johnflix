@@ -7,18 +7,19 @@
 
 <p align="center">
   <a href="https://github.com/chr0nu5/johnflix/actions/workflows/release.yml"><img src="https://github.com/chr0nu5/johnflix/actions/workflows/release.yml/badge.svg?branch=main" alt="Web and API build status"></a>
-  <a href="https://github.com/chr0nu5/johnflix/actions/workflows/tv.yml"><img src="https://github.com/chr0nu5/johnflix/actions/workflows/tv.yml/badge.svg?branch=main" alt="Android TV and Apple TV build status"></a>
+  <a href="https://github.com/chr0nu5/johnflix/actions/workflows/tv.yml"><img src="https://github.com/chr0nu5/johnflix/actions/workflows/tv.yml/badge.svg?branch=main" alt="Apple TV, Android TV, Samsung Tizen and LG webOS build status"></a>
 </p>
 
 <p align="center">
   <a href="#docker-images"><img src="docs/showcase/docker.svg" alt="Build the Docker images"></a>
   <a href="android-tv/README.md"><img src="docs/showcase/android.svg" alt="Native Android TV app"></a>
   <a href="apple-tv/README.md"><img src="docs/showcase/tv.svg" alt="Native Apple TV app"></a>
+  <a href="smart-tv/README.md"><img src="docs/showcase/smart-tv.svg" alt="Samsung Tizen and LG webOS apps"></a>
   <a href="LICENSE"><img src="docs/showcase/license.svg" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <strong>JohnFLIX is a self-hosted cinema for the web, Apple TV and Android TV.</strong><br>
+  <strong>JohnFLIX is a self-hosted cinema for the web, Apple TV, Android TV, Samsung Tizen and LG webOS.</strong><br>
   Find a film by a line of dialogue, pair it with a short and send both to your TV.
 </p>
 
@@ -66,7 +67,9 @@ Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to discard the temporary library and accoun
 
 **On Android TV and Google TV**, open **Matinê** to receive the same ticket. Use the remote to explore the catalogue, manage playlists and continue a series. The native Media3 player follows the next episode across seasons. [Build or install the APK →](android-tv/README.md)
 
-Both TV projects use [one version](apple-tv/Version.xcconfig). The [TV workflow](.github/workflows/tv.yml) runs the platform tests, checks the recorded feature review, builds an Android test APK and compiles the tvOS simulator app. [How we release →](docs/tv-release.md)
+**On Samsung Tizen and LG webOS**, navigate Lume with a remote, follow connections between titles and send a Matinê programme from the web. The LG build produces an IPK. Samsung requires a local signing profile for device installation. [Build the TV packages →](smart-tv/README.md)
+
+All four TV platforms use [one version](apple-tv/Version.xcconfig). The [TV workflow](.github/workflows/tv.yml) runs the platform tests, checks the recorded feature review, builds an Android test APK, compiles the tvOS simulator app and verifies the LG IPK and unsigned Samsung WGT. [How we release →](docs/tv-release.md)
 
 ## Docker images
 

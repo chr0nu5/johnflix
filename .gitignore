@@ -4,6 +4,10 @@
 !/SECURITY.md
 !/AGENTS.md
 !/android-tv/README.md
+!/smart-tv/README.md
+*.ipk
+*.wgt
+profiles.xml
 !/docs/tv-release.md
 *.keystore
 *.jks

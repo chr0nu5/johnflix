@@ -26,7 +26,7 @@ Start with [Docker Compose](#with-docker) for a persistent local installation. F
 
 ## What JohnFLIX is
 
-JohnFLIX indexes films, series, anime, courses and photo galleries you supply. The React web app and the [native tvOS app](../apple-tv/README.md) use the same Django API for the catalogue, lists and playback progress. Studio lets curators edit the catalogue and review changes.
+JohnFLIX indexes films, series, anime, courses and photo galleries you supply. The React web app, [Apple TV](../apple-tv/README.md), [Android TV](../android-tv/README.md), [Samsung Tizen and LG webOS](../smart-tv/README.md) use the same Django API for the catalogue, lists and playback progress. Studio lets curators edit the catalogue and review changes.
 
 New imports produce a single progressive MP4 at the source resolution. Existing HLS playlists remain playable. Branding, languages and optional provider settings are configurable per deployment.
 

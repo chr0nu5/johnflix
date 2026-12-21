@@ -45,6 +45,36 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  smart-tv:
+    name: Samsung Tizen and LG webOS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    needs: review
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: smart-tv/package-lock.json
+      - name: Install TV packaging and browser tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          npm install --global @webos-tools/cli@3.2.6
+          cd smart-tv && npm ci && npx playwright install --with-deps chromium
+      - name: Check app contracts, remote controls, playback and both archives
+        working-directory: smart-tv
+        run: npm test && npm run build && npm run smoke && npm run package
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: JohnFLIX-Tizen-unsigned-and-webOS
+          path: |
+            release/JohnFLIX-webOS-*.ipk*
+            release/JohnFLIX-Tizen-*-unsigned.wgt*
+          if-no-files-found: error
+          retention-days: 7
+
   tvos:
     name: Apple TV
     runs-on: macos-latest

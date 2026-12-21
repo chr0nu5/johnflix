@@ -27,4 +27,4 @@ See [TV release instructions](../docs/tv-release.md) for signing and updates. CI
 
 The TV client covers the mixed home, films, series, seasons, search, related titles, Astra time filters, watchlist, favourites, playlists, Matinê handoff, progress and automatic next episodes. Explore uses rows of related titles on Android. The web app owns Studio, private mode, generative chat and subtitle management. Android has basic WebVTT support. Inline previews and the full tvOS discovery layout remain separate work.
 
-Samsung Tizen needs a separate package and certification. See [Samsung TV packaging](https://developer.samsung.com/tv-seller-office/guides/applications/registering-application.html).
+Samsung and LG TVs use the [Tizen WGT and webOS IPK](../smart-tv/README.md).

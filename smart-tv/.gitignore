@@ -1,0 +1,6 @@
+dist/
+*.wgt
+*.ipk
+*.p12
+*.pem
+profiles.xml

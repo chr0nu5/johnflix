@@ -1,0 +1,13 @@
+{
+  "id": "org.johnflix.tv",
+  "version": "@VERSION@",
+  "type": "web",
+  "main": "index.html",
+  "title": "JohnFLIX",
+  "vendor": "JohnFLIX",
+  "resolution": "1920x1080",
+  "icon": "icon.png",
+  "largeIcon": "large.png",
+  "requiredACG": [],
+  "disableBackHistoryAPI": true
+}

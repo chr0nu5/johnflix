@@ -49,6 +49,8 @@ Salas duram dez minutos e são limpas ao criar novas salas. Mensagens, recibos, 
 
 ## Integração contínua
 
+Para Samsung e LG, atualize a API junto com os aplicativos. Preserve os cabeçalhos `Origin`, `Authorization` e `X-Johnflix-TV` no proxy e encaminhe OPTIONS ao Django. Os aplicativos empacotados usam HTTPS e tokens sem cookies. O middleware de TV atende somente as rotas de espectador previstas. Mantenha a lista de origens da web restrita. Confira a reprodução, as requisições parciais de mídia e o acesso às legendas no aparelho. Essa atualização dispensa migração de banco.
+
 A distribuição das TVs segue o [guia de release](tv-release.md). O repositório público pode executar os testes e os builds sem os segredos de produção. Prefira manter a implantação em um ambiente privado separado.
 
 `checks.yml` executa testes, build e análise do pacote. `release.yml` usa o resultado para publicar imagens quando há credenciais do Docker Hub. Configure os segredos `DOC_HUB_USR`, `DOC_HUB_PWD`, `API_URL` e, para implantações automáticas, `PORTAINER_WEBHOOK`. A variável opcional `DOCKER_IMAGE_REPOSITORY` define o repositório das imagens. O padrão é o proprietário do projeto seguido de `/base`. O build web recebe a origem pública da API. Jamais use essa variável para transportar segredos.

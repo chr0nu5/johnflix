@@ -1,7 +1,9 @@
 {
   "version": "1.0.0",
   "build": 2,
-  "source": "730f010d3d825fe7e7856168e6e8cfe2640394a6296b6ec432d0f1999121fe54",
-  "android": "Native Media3 initial release. Verified login, remote navigation, series, playback, progress, next episode and cancellation in the Android TV emulator. Discovery uses rows. No inline previews.",
-  "tvos": "Shared build number and Matin\u00ea handoff. Verified Swift contracts for home, progress and next episodes, plus a Release simulator build. Device distribution remains separate."
+  "source": "1000ef1e478da29d32631b20da6b8d1ea44298a90aa0ffb1c15653549341e0bf",
+  "android": "Existing Media3 client and shared version. No Android contract changes. Run unit tests, lint and APK checks with the release build.",
+  "tvos": "SwiftUI remains the Lume reference for mixed selections, remote actions, progress, Matin\u00ea and episode transitions. API additions preserve native requests.",
+  "tizen": "Shared Lume app, Samsung media keys and Return. Tested file-origin login, navigation, resume, VTT, Matin\u00ea and episode transitions in Chromium. WGT is unsigned until a Samsung profile is supplied. Hardware verification pending.",
+  "webos": "Shared Lume app, pointer controls and Back. Tested the webOS payload and media flows in Chromium. Verified the IPK with the LG CLI and archive comparison. Hardware verification pending."
 }
